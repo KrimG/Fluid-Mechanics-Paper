@@ -1,0 +1,11 @@
+{
+  "note": "Estimator prior knowledge for the controlled baseline. It must contain no leak position or leak size.",
+  "hydraulic": {"L": 1000.0, "D": 0.2, "a": 1000.0, "f": 0.02, "V0": 0.3, "H_end": 40.0, "rho": 998.2,
+                "valve_closure_time": 0.5, "valve_closure_start": 1.0},
+  "sensor": {"tau_s": 0.001, "fs_Hz": 200.0, "offset_bound_Pa": 7500.0, "gain_bound": 0.0075},
+  "search": {"x_min_m": 20.0, "x_max_m": 980.0, "template_N": 200, "Cd": 0.62,
+             "d_mm": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12]},
+  "record_s": 6.0,
+  "decision": {"ci_delta": 3.84, "ambiguity_delta": 9.0, "report_delta": 25.0, "min_separation_m": 25.0,
+               "poor_fit_ratio": 1.15, "false_alarm_quantile": 0.99}
+}
