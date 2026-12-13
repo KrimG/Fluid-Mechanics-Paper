@@ -1,0 +1,41 @@
+parameter,value,unit,status
+L,1000.0,m,placeholder
+D,0.2,m,placeholder
+a,1000.0,m/s,placeholder
+N,200,-,placeholder
+rho,998.2,kg/m3,specified
+mu,0.001002,Pa s,specified
+f,0.02,-,placeholder (fixed)
+leak_enabled,True,,setting
+x_leak,400.0,m,placeholder
+d_leak,0.005,m,specified
+Cd_leak,0.62,-,placeholder (no source)
+H_ext,0.0,m,setting
+leak_inflow_allowed,False,,setting
+V0,0.3,m/s,placeholder
+H_end,40.0,m,placeholder
+valve_closure_time,0.5,s,configurable
+valve_closure_start,0.0,s,configurable
+t_end,15.0,s,configurable
+sensors_x,100.0;300.0;500.0;700.0;900.0,,placeholder
+vapour_pressure_Pa,2339.0,Pa,placeholder (unverified)
+atm_pressure_Pa,101325.0,Pa,standard
+mach_flag,0.01,-,setting
+A,0.031415926535897934,m2,derived
+dx,5.0,m,derived
+dt,0.005,s,derived
+courant,1.0,-,derived
+B,3244.7490946359903,s/m2,derived
+R,25.820892875213495,s2/m5,derived
+K_L,5.392263185193956e-05,m^2.5/s,derived
+j_leak,80,node,derived
+x_leak_snapped,400.0,m,derived
+leak_snap_error,0.0,m,derived
+Q2,0.00942477796076938,m3/s,derived
+Re_steady,59772.45508982035,-,derived
+H_vap,-10.108511324461501,m gauge,derived
+H_leak_steady,40.27522935779842,m,derived
+H_reservoir_steady,40.4722820465841,m,derived
+Q_leak_steady,0.00034220794809289843,m3/s,derived
+Q1_steady,0.009766985908862278,m3/s,derived
+Cv0,2.220660990245106e-06,m5/s2,derived

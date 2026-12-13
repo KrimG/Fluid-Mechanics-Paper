@@ -1,0 +1,73 @@
+[main] N=200 dx=5.0 m dt=5.000 ms Courant=1.0 leak node j=80 (x=400.0 m, snap error +0.000 m)  Re0=59772
+[main] steady: H_res=40.4723 m  H_leak=40.2752 m  Q_leak=3.4221e-04 m3/s  Cv0=2.2207e-06
+[main] transient: H_max(valve)=70.811 m  H_min=10.616 m (vapour limit -10.11 m)  vapour violation steps=0  NaN/Inf=False
+   test                                                                                       quantity       expected     simulated     abs_error status
+0    T1                                                 max |H(t)-H(0)| over 2000 steps, all nodes [m]       0.000000  1.435296e-12  1.435296e-12   PASS
+1    T1                                                                   max |Q_up(t)-Q_up(0)| [m3/s]       0.000000  1.786765e-16  1.786765e-16   PASS
+2    T1                                                                   max |Q_dn(t)-Q_dn(0)| [m3/s]       0.000000  1.786765e-16  1.786765e-16   PASS
+3    T1                                                               max |Q_leak(t)-Q_leak(0)| [m3/s]       0.000000  4.011548e-18  4.011548e-18   PASS
+4    T1                                                  steady flow reach 1 - reach 2 - Q_leak [m3/s]       0.000000 -2.168404e-19  2.168404e-19   PASS
+5    T1                        inlet-side vs valve-side H_leak difference [m] (independent root solve)       0.000000 -2.557954e-13  2.557954e-13   PASS
+6    T2                                                    dP at valve, step 1 [Pa]  (theory rho*a*V0)  299460.000000  2.994600e+05  0.000000e+00   PASS
+7    T2                                                       max |dP(n) - rho a V0| over n=1..2N [Pa]       0.000000  0.000000e+00  0.000000e+00   PASS
+8    T2                                                               dH at valve [m]  (theory a V0/g)      30.581040  3.058104e+01  0.000000e+00   PASS
+9    T2                                    step at which valve head first drops below H0 (theory 2N+1)     401.000000  4.010000e+02  0.000000e+00   PASS
+10   T2                           step at which valve head returns above H0 (theory 4N+1: period 4L/a)     801.000000  8.010000e+02  0.000000e+00   PASS
+11   T3                           max |arrival step - expected| over x=100..900 m (expected = 1+(N-i))       0.000000  0.000000e+00  0.000000e+00   PASS
+12   T3                                   wave speed from linear fit of arrival time vs distance [m/s]    1000.000000  1.000000e+03  0.000000e+00   PASS
+13   T3                                       fit intercept [s] (= dt: closure takes effect at step 1)       0.005000  5.000000e-03  5.030698e-17   PASS
+14   T4                                        max |Q_up - Q_dn - Q_leak| in full transient run [m3/s]       0.000000  2.786400e-17  2.786400e-17   PASS
+15   T4      random node test (n=20000, 3782 with S<0, allow_inflow=False): max |Q_up-Q_dn-Q_L| [m3/s]       0.000000  3.155028e-17  3.155028e-17   PASS
+16   T4  random node test: orifice-law residual |Q_L - K_L sgn(h) sqrt|h|| (allow_inflow=False) [m3/s]       0.000000  0.000000e+00  0.000000e+00   PASS
+17   T4       random node test (n=20000, 3782 with S<0, allow_inflow=True): max |Q_up-Q_dn-Q_L| [m3/s]       0.000000  3.155028e-17  3.155028e-17   PASS
+18   T4   random node test: orifice-law residual |Q_L - K_L sgn(h) sqrt|h|| (allow_inflow=True) [m3/s]       0.000000  0.000000e+00  0.000000e+00   PASS
+19   T5                                   R_L: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)      -0.006148 -6.146413e-03  1.517393e-06   PASS
+20   T5                                   T_L: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)       0.993852  9.938536e-01  1.517393e-06   PASS
+21   T5                     1+R-T consistency: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)       0.000000  0.000000e+00  0.000000e+00   PASS
+22   T5                                    R_L: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)      -0.006148 -6.003181e-03  1.447496e-04   INFO
+23   T5                                    T_L: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)       0.993852  9.939968e-01  1.447496e-04   INFO
+24   T5                      1+R-T consistency: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)       0.000000  0.000000e+00  0.000000e+00   INFO
+25   T5                                   R_L: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)      -0.052738 -5.272574e-02  1.182513e-05   PASS
+26   T5                                   T_L: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)       0.947262  9.472743e-01  1.182513e-05   PASS
+27   T5                     1+R-T consistency: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)       0.000000  0.000000e+00  0.000000e+00   PASS
+28   T5                                    R_L: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)      -0.052738 -5.160479e-02  1.132767e-03   INFO
+29   T5                                    T_L: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)       0.947262  9.483952e-01  1.132767e-03   INFO
+30   T5                      1+R-T consistency: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)       0.000000  0.000000e+00  0.000000e+00   INFO
+31   T6                   max |cum(Qin-Qout-QL)dt - dStorage| [m3], main (f=0.02, 5 mm leak, Tc=0.5 s)       0.000000  3.303066e-07  3.303066e-07   PASS
+32   T6                                max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0, leak       0.000000  3.816392e-17  3.816392e-17   INFO
+33   T6                          max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0.02, no leak       0.000000  3.226233e-07  3.226233e-07   INFO
+34   T6                             max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0, no leak       0.000000  5.117434e-17  5.117434e-17   INFO
+35   T7            V0=0.05 N=100 (dx=10.00 m, dt=10.00 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.515330e-01  1.532961e-03   PASS
+36   T7                                           N=100: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.506581e-01  6.581382e-04   PASS
+37   T7                      V0=0.05 N=100: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.004374e+02  4.374116e-01   PASS
+38   T7                                V0=0.05 N=100: leak-reflection plateau amplitude at x=500 m [m]      -0.033818 -3.382838e-02  9.981597e-06   INFO
+39   T7              V0=0.05 N=200 (dx=5.00 m, dt=5.00 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.515376e-01  1.537578e-03   PASS
+40   T7                                           N=200: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.506567e-01  6.566819e-04   PASS
+41   T7                      V0=0.05 N=200: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.004404e+02  4.404481e-01   PASS
+42   T7                                V0=0.05 N=200: leak-reflection plateau amplitude at x=500 m [m]      -0.033818 -3.382169e-02  3.285713e-06   INFO
+43   T7              V0=0.05 N=400 (dx=2.50 m, dt=2.50 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.515399e-01  1.539880e-03   PASS
+44   T7                                           N=400: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.506568e-01  6.568300e-04   PASS
+45   T7                      V0=0.05 N=400: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.004415e+02  4.415252e-01   PASS
+46   T7                                V0=0.05 N=400: leak-reflection plateau amplitude at x=500 m [m]      -0.033818 -3.381840e-02  0.000000e+00   INFO
+47   T7                  V0=0.05 N=100 vs N=400: max |dH| of head trace at x=500 m on common times [m]       0.000000  6.630851e-05  6.630851e-05   INFO
+48   T7                  V0=0.05 N=200 vs N=400: max |dH| of head trace at x=500 m on common times [m]       0.000000  2.081069e-05  2.081069e-05   INFO
+49   T7                              V0=0.05: error decreases with refinement (max|dH| N=100 >= N=200)       1.000000  1.000000e+00  0.000000e+00   PASS
+50  T7b             V0=0.3 N=100 (dx=10.00 m, dt=10.00 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.575333e-01  7.533267e-03   INFO
+51  T7b                                           N=100: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.540346e-01  4.034590e-03   INFO
+52  T7b                       V0=0.3 N=100: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.017493e+02  1.749338e+00   INFO
+53  T7b                                 V0=0.3 N=100: leak-reflection plateau amplitude at x=500 m [m]      -0.178953 -1.790069e-01  5.427940e-05   INFO
+54  T7b               V0=0.3 N=200 (dx=5.00 m, dt=5.00 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.575699e-01  7.569940e-03   INFO
+55  T7b                                           N=200: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.540635e-01  4.063474e-03   INFO
+56  T7b                       V0=0.3 N=200: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.017532e+02  1.753233e+00   INFO
+57  T7b                                 V0=0.3 N=200: leak-reflection plateau amplitude at x=500 m [m]      -0.178953 -1.789696e-01  1.688669e-05   INFO
+58  T7b               V0=0.3 N=400 (dx=2.50 m, dt=2.50 ms): 50% arrival of direct front at x=500 m [s]       0.550000  5.575882e-01  7.588214e-03   INFO
+59  T7b                                           N=400: 50% arrival of leak reflection at x=500 m [s]       0.750000  7.540655e-01  4.065493e-03   INFO
+60  T7b                       V0=0.3 N=400: leak position from reflection lag, x_L = x_s - a*lag/2 [m]     400.000000  4.017614e+02  1.761360e+00   INFO
+61  T7b                                 V0=0.3 N=400: leak-reflection plateau amplitude at x=500 m [m]      -0.178953 -1.789527e-01  0.000000e+00   INFO
+62  T7b                   V0=0.3 N=100 vs N=400: max |dH| of head trace at x=500 m on common times [m]       0.000000  2.135394e-03  2.135394e-03   INFO
+63  T7b                   V0=0.3 N=200 vs N=400: max |dH| of head trace at x=500 m on common times [m]       0.000000  6.621622e-04  6.621622e-04   INFO
+64  T7b                               V0=0.3: error decreases with refinement (max|dH| N=100 >= N=200)       1.000000  1.000000e+00  0.000000e+00   INFO
+status
+PASS    36
+INFO    29
+[plots] written to output/plots
