@@ -14,3 +14,8 @@ Troubleshooting: `No module named tkinter`: reinstall Python with Tcl/Tk. D3/D4 
 steps were re-run (their baseline comparison differs): delete `gui_workspace` and retry. GNUplot is optional.
 
 Test: `python Phase5_GUI/test_gui.py` (runs every workflow; takes several minutes).
+
+
+## Phase 8 integration
+See [PHASE8_INTEGRATION.md](PHASE8_INTEGRATION.md) for the unified engine pages, external tool requirements,
+launch instructions, and scientific-integrity notes. Start with `python Phase5_GUI/app.py` from the project root.

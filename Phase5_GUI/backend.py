@@ -6,6 +6,22 @@ ROOT = Path(__file__).resolve().parent.parent
 SIM = ROOT / "pipeflow_sim"
 WORK = ROOT / "gui_workspace" / "pipeflow_sim"
 V = "visualization/"
+MATLAB_DIR = ROOT / "Phase6_MATLAB"
+SIMSCAPE_DIR = ROOT / "Phase7_Simscape"
+GNUPLOT_DIR = SIM / "visualization" / "gnuplot"
+
+def executable(name):
+    """Resolve an external executable without assuming it is installed."""
+    return shutil.which(name)
+
+def engine_status():
+    return {
+        "Python": sys.executable,
+        "GNUplot": executable("gnuplot") or "Not found on PATH",
+        "MATLAB": executable("matlab") or "Not found on PATH",
+        "Simulink": "Available through MATLAB" if executable("matlab") else "MATLAB not found",
+        "Simscape": "Available through MATLAB" if executable("matlab") else "MATLAB not found",
+    }
 # label: (command, optional flags)
 WORKFLOWS = {
     "Hydraulic solver": (["main.py"], ["--no-plots", "--skip-tests"]),
@@ -79,6 +95,39 @@ class Runner:
         if status.startswith("failed") and name[:2] in ("D3", "D4"):
             self.q.put(("log", "Hint: D3/D4 compare against the shipped baseline. If you re-ran earlier steps, delete the gui_workspace folder and retry.\n"))
         self.q.put(("done", f"{name}: {'cancelled' if self.cancelled else status}"))
+
+    def start_command(self, label, command, cwd):
+        """Run a detected external engine without blocking Tk's event loop."""
+        if self.busy:
+            return False
+        self.busy, self.cancelled, self.proc = True, False, None
+        threading.Thread(target=self._run_command, args=(label, list(command), Path(cwd)), daemon=True).start()
+        return True
+
+    def _run_command(self, label, command, cwd):
+        status = "failed"
+        try:
+            self.q.put(("log", f"[{label}] Working directory: {cwd}\\n$ {' '.join(map(str, command))}\\n"))
+            self.proc = subprocess.Popen(
+                command, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True, encoding="utf-8", errors="replace",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if self.cancelled:
+                self.proc.terminate()
+            for line in self.proc.stdout:
+                self.q.put(("log", line))
+            code = self.proc.wait()
+            if self.proc.stdout:
+                self.proc.stdout.close()
+            status = "completed" if code == 0 else f"failed (exit code {code})"
+        except FileNotFoundError as e:
+            self.q.put(("log", f"ENGINE NOT FOUND: {e}\\n"))
+        except Exception as e:
+            self.q.put(("log", f"ERROR: {e}\\n"))
+        finally:
+            self.busy = False
+            self.q.put(("done", f"{label}: {'cancelled' if self.cancelled else status}"))
 
     def cancel(self):
         self.cancelled = True

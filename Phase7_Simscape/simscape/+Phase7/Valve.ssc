@@ -1,0 +1,36 @@
+component Valve
+% P7 Valve
+% Phase 6 valve: Q^2 = Cv0*tau^2*H to atmosphere, tau(t) = 1 - (t - t_start)/Tc clipped to [0,1].
+% closing = 0 keeps tau = 1 (Phase 6 "no movement", valve_closure_time = NaN).
+    nodes
+        a = Phase7.PipeFlow;    % a:left
+    end
+    parameters
+        Kq      = {1e-3,  'm^3/s'};   % = sqrt(Cv0) numerically (H in m)
+        rho     = {998.2, 'kg/m^3'};
+        g       = {9.81,  'm/s^2'};
+        Href    = {1,     'm'};
+        delta   = {1,     'Pa'};
+        t_start = {0,     's'};
+        Tc      = {0.5,   's'};
+        closing = {1,     '1'};
+    end
+    variables
+        qV   = {0, 'm^3/s'};
+        tauv = {1, '1'};
+    end
+    branches
+        qV : a.q -> *;
+    end
+    intermediates
+        pPos = 0.5*(a.p + sqrt(a.p^2 + delta^2));
+    end
+    equations
+        if closing > 0.5
+            tauv == max(0, min(1, 1 - (time - t_start)/Tc));
+        else
+            tauv == 1;
+        end
+        qV == Kq*tauv*sqrt(pPos/(rho*g*Href));
+    end
+end

@@ -1,0 +1,41 @@
+component PipeSegment
+% P7 Pipe Segment
+% Lumped pi-cell of a straight liquid pipe segment: half the compliance at each end node,
+% fluid inertance and Darcy friction (fixed f, same law as Phase 6 R*Q|Q|) in between.
+% Flow q is positive from port a to port b. Pressures are gauge.
+    nodes
+        a = Phase7.PipeFlow;    % a:left
+        b = Phase7.PipeFlow;    % b:right
+    end
+    parameters
+        L    = {50,    'm'};
+        D    = {0.2,   'm'};
+        rho  = {998.2, 'kg/m^3'};
+        wave = {1000,  'm/s'};     % pressure-wave speed (sets compliance = A*L/(rho*wave^2))
+        f    = {0.02,  '1'};       % Darcy friction factor
+    end
+    variables
+        q  = {0, 'm^3/s'};
+        pA = {0, 'Pa'};
+        pB = {0, 'Pa'};
+        qa = {0, 'm^3/s'};   % flow into the segment at port a
+        qb = {0, 'm^3/s'};   % flow into the segment at port b
+    end
+    branches
+        qa : a.q -> *;
+        qb : b.q -> *;
+    end
+    intermediates
+        A    = pi*D^2/4;
+        Ccap = A*L/(rho*wave^2);
+        Iner = rho*L/A;
+        Rf   = f*rho*L/(2*D*A^2);
+    end
+    equations
+        pA == a.p;
+        pB == b.p;
+        qa == q + 0.5*Ccap*pA.der;
+        qb == -q + 0.5*Ccap*pB.der;
+        Iner*q.der == pA - pB - Rf*q*abs(q);
+    end
+end

@@ -1,0 +1,21 @@
+component Reservoir
+% P7 Reservoir
+% Constant-head upstream boundary (gauge pressure p_res). qr = flow delivered into the pipe.
+    nodes
+        a = Phase7.PipeFlow;    % a:right
+    end
+    parameters
+        p_res = {4e5, 'Pa'};
+    end
+    variables
+        qr = {0, 'm^3/s'};
+        qa = {0, 'm^3/s'};   % flow into the reservoir node
+    end
+    branches
+        qa : a.q -> *;
+    end
+    equations
+        a.p == p_res;
+        qr == -qa;
+    end
+end

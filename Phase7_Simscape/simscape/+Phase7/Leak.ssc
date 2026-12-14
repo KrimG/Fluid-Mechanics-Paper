@@ -1,0 +1,28 @@
+component Leak
+% P7 Leak Orifice
+% Phase 6 leak law, outflow only, discharge to atmosphere (H_ext = 0 gauge):
+%   Q_L = K_L*sqrt(H),  H = p/(rho*g) [m],  K_L = Cd*A_leak*sqrt(2 g) (numeric, H in m).
+% pPos is a smooth max(p,0) (delta = 1 Pa) so the model stays differentiable at p = 0.
+    nodes
+        a = Phase7.PipeFlow;    % a:left
+    end
+    parameters
+        Kq    = {5.39e-5, 'm^3/s'};
+        rho   = {998.2,   'kg/m^3'};
+        g     = {9.81,    'm/s^2'};
+        Href  = {1,       'm'};
+        delta = {1,       'Pa'};
+    end
+    variables
+        qL = {0, 'm^3/s'};
+    end
+    branches
+        qL : a.q -> *;
+    end
+    intermediates
+        pPos = 0.5*(a.p + sqrt(a.p^2 + delta^2));
+    end
+    equations
+        qL == Kq*sqrt(pPos/(rho*g*Href));
+    end
+end

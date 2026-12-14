@@ -55,3 +55,17 @@ Nodes i = 0..N (x_i = i·dx; 0 = reservoir, N = valve, j = leak node). Time leve
 * `Cd_leak = 0.62`, f, V0, H_end, vapour pressure are placeholders. No cavitation model (flagged only).
 * Friction is quasi-steady (first order), fixed f; no unsteady friction.
 * The wave-speed anchoring factor, D/e criterion and Antoine constants remain unverified (see audit).
+
+
+## Phase 8 — Unified desktop GUI
+
+The existing Tkinter application now provides a single entry point for the Python workflows and the
+GNUplot, MATLAB, Simulink, and Simscape 3D results:
+
+```bash
+python Phase5_GUI/app.py
+```
+
+See `Phase5_GUI/PHASE8_INTEGRATION.md` for engine setup, page descriptions, test instructions, and
+scientific-integrity limitations. Saved result files can be browsed even when MATLAB or GNUplot is
+not installed; regenerating those outputs requires the corresponding external software.

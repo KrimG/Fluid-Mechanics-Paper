@@ -1,0 +1,7 @@
+{
+  "note": "Phase 7 reuses Phase 6 placeholder values. NOT measured data. Source of truth: Phase6_MATLAB/config/default_config.json (loaded at runtime; this file only holds Phase 7 additions).",
+  "phase6_config": "../../Phase6_MATLAB/config/default_config.json",
+  "geometry": { "n_segments": 20, "segment_length_m": 50.0, "wall_thickness_m": 0.008, "leak_stub_length_m": 0.5, "sensor_marker_radius_m": 0.15, "axis": "+x", "z_elevation_m": 0.0 },
+  "solver": { "family": "Simscape Local", "type": "variable-step ode23t or fixed-step ode14x (decided after toolbox check)", "stop_time_s": 15.0 },
+  "tolerances": { "mass_balance_rel": 1e-3, "note": "declared a priori; Simscape vs MOC comparison is reported, not forced to match" }
+}

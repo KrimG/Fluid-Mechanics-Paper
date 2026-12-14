@@ -1,0 +1,9 @@
+domain PipeFlow
+% Phase 7 gauge-pressure / volumetric-flow domain (liquid pipe network).
+    variables
+        p = {0, 'Pa'};      % gauge pressure (across)
+    end
+    variables(Balancing = true)
+        q = {0, 'm^3/s'};   % volumetric flow rate (through)
+    end
+end

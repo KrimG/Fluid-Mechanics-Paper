@@ -1,0 +1,13 @@
+id,test,status,detail
+T01,"Geometry dims/positions",PASS,"checks=[true true true true true true true true true]"
+T02,"Component library build (ssc_build)",PASS,"Phase7_lib.slx built"
+T03,"Model construction + compile",PASS,"built; diagram update (compile) succeeded, no unresolved connections"
+T05,"No-leak static (Test A)",PASS,"maxdH_vs_P6=2.49e-11 m, Q_in rel=1.43e-12, drift=2.49e-11 m, flow-balance=8.56e-13"
+T06,"Default leak static (Test B)",PASS,"maxdH_vs_P6=2.49e-11 m, Q_in rel=1.40e-12, drift=2.49e-11 m, flow-balance=8.62e-13 | Q_leak=3.4221e-04 (P6 3.4221e-04, rel 8.1e-13), up-down seg flow diff rel 2.6e-13"
+T07,"Valve transient (Test C)",PASS,"tau monotone=1, Q_valve closed=1, rise=34.37 m vs Joukowsky 30.58 m (window 0.7-1.3)"
+T08,"Leak transient (Test D)",PASS,"arrival S1..S5 [s]=[0.895 0.745 0.545 0.345 0.145] ordered=1, Q_leak range 1.645e-04..4.574e-04, nonneg=1"
+T09,"Five sensor outputs valid",PASS,"A_noleak_static:1 B_leak_static:1 C_noleak_valve:1 D_leak_valve:1 "
+T10,"Mass balance (tol 1e-03 rel)",PASS,"A_noleak_static rel=3.05e-17 B_leak_static rel=7.09e-17 C_noleak_valve rel=2.74e-07 D_leak_valve rel=3.41e-07 "
+T11,"Numerical stability / convergence",PASS,"A_noleak_static finite=1 stop=ReachedStopTime B_leak_static finite=1 stop=ReachedStopTime C_noleak_valve finite=1 stop=ReachedStopTime D_leak_valve finite=1 stop=ReachedStopTime "
+T12,"Phase 6 comparison report (report-only, transient)",PASS,"written; dH_valve Simscape=33.38 m, MOC=30.81 m, Joukowsky=30.58 m"
+T13,"3D visualization (geometry + results)",PASS,"4 PNG written; pipe x-extent and true-scale radius checked"
