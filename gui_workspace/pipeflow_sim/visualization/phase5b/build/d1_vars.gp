@@ -1,0 +1,11 @@
+FILTER_LABEL = '4th-order Butterworth, 20 Hz, zero-phase'
+FC = 20.0
+XLO = 0.0
+XHI = 6.0
+PNG_W = 1600
+PNG_H = 1000
+PDF_W = 10
+PDF_H = 6.25
+array XS[5] = [100, 300, 500, 700, 900]
+array PKLO[5] = [1.99, 1.82, 2.09, 1.535, 1.8]
+array PKHI[5] = [2.79, 2.62, 2.89, 2.335, 2.6]

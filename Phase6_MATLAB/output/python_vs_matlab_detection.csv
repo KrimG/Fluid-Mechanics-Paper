@@ -1,0 +1,16 @@
+component,quantity,error,tolerance,pass
+sensor,dynamic_output_Pa,0,1e-06,1
+sensor,measured_Pa (16-bit quantised; <=1 LSB allowed at rounding ties),0,15.2590219119554,1
+sensor,n samples differing by > 0.5 LSB,0,0,1
+D5 corrected,nf x_hat [m],0,0,1
+D5 corrected,nf cost curve max rel err,1.33938960834786e-15,1e-09,1
+D5 corrected,nf gain_Pa abs err,9.09494701772928e-13,0.00533627455940122,1
+D5 corrected,ny x_hat [m],0,0,1
+D5 corrected,ny cost curve max rel err,1.31990390555041e-15,1e-09,1
+D5 corrected,ny gain_Pa abs err,9.09494701772928e-13,0.00548924812315918,1
+D2,baseline mean/std abs err,0,1e-09,1
+D2,number of events (exact),3,3,1
+D2,event onset max abs err [s],0,1e-09,1
+D3,ncc curve max abs err,6.66133814775094e-16,1e-12,1
+D3,peak lag_s abs err,0,1e-12,1
+D4,parabolic lag_s abs err,0,1e-12,1

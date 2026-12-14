@@ -1,0 +1,579 @@
+{
+  "verdict": {
+    "A_oracle_window_delay_and_amplitude": true,
+    "B_noise_free_position": false,
+    "C_median_error": true,
+    "C_p90_error": true,
+    "C_detection": true,
+    "C_false_alarm": true,
+    "all_pass": false
+  },
+  "oracle_window": [
+    {
+      "x_leak_m": 400.0,
+      "sensor": "S3",
+      "delay_theory_s": 0.2,
+      "delay_est_s": 0.19793326722199547,
+      "delay_err_s": -0.0020667327780045375,
+      "amp_rel_err": -0.15344692640526103,
+      "passed": true
+    },
+    {
+      "x_leak_m": 400.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.6,
+      "delay_est_s": 0.5992077672222058,
+      "delay_err_s": -0.0007922327777941662,
+      "amp_rel_err": -0.15001749926767813,
+      "passed": true
+    },
+    {
+      "x_leak_m": 400.0,
+      "sensor": "S5",
+      "delay_theory_s": 1.0,
+      "delay_est_s": 1.0000227559828638,
+      "delay_err_s": 2.2755982863831292e-05,
+      "amp_rel_err": -0.14680989595977248,
+      "passed": true
+    },
+    {
+      "x_leak_m": 150.0,
+      "sensor": "S2",
+      "delay_theory_s": 0.3,
+      "delay_est_s": 0.2998930674749016,
+      "delay_err_s": -0.00010693252509841322,
+      "amp_rel_err": -0.1465437942318817,
+      "passed": true
+    },
+    {
+      "x_leak_m": 150.0,
+      "sensor": "S3",
+      "delay_theory_s": 0.7,
+      "delay_est_s": 0.6999600842163689,
+      "delay_err_s": -3.9915783631050417e-05,
+      "amp_rel_err": -0.14740550578121253,
+      "passed": true
+    },
+    {
+      "x_leak_m": 150.0,
+      "sensor": "S4",
+      "delay_theory_s": 1.1,
+      "delay_est_s": 1.1000100753620878,
+      "delay_err_s": 1.0075362087746953e-05,
+      "amp_rel_err": -0.1482402433289659,
+      "passed": true
+    },
+    {
+      "x_leak_m": 150.0,
+      "sensor": "S5",
+      "delay_theory_s": 1.5,
+      "delay_est_s": 1.5,
+      "delay_err_s": 0.0,
+      "amp_rel_err": -0.14924189042906266,
+      "passed": true
+    },
+    {
+      "x_leak_m": 250.0,
+      "sensor": "S2",
+      "delay_theory_s": 0.1,
+      "delay_est_s": 0.0993455885628313,
+      "delay_err_s": -0.0006544114371687115,
+      "amp_rel_err": -0.15000662752810087,
+      "passed": true
+    },
+    {
+      "x_leak_m": 250.0,
+      "sensor": "S3",
+      "delay_theory_s": 0.5,
+      "delay_est_s": 0.4996251083226162,
+      "delay_err_s": -0.000374891677383804,
+      "amp_rel_err": -0.14772989403131936,
+      "passed": true
+    },
+    {
+      "x_leak_m": 250.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.9,
+      "delay_est_s": 0.8997782827934999,
+      "delay_err_s": -0.00022171720650010496,
+      "amp_rel_err": -0.14810827429823872,
+      "passed": true
+    },
+    {
+      "x_leak_m": 250.0,
+      "sensor": "S5",
+      "delay_theory_s": 1.3,
+      "delay_est_s": 1.3000382515679152,
+      "delay_err_s": 3.82515679151485e-05,
+      "amp_rel_err": -0.1482692289190232,
+      "passed": true
+    },
+    {
+      "x_leak_m": 350.0,
+      "sensor": "S3",
+      "delay_theory_s": 0.3,
+      "delay_est_s": 0.2985482539098886,
+      "delay_err_s": -0.0014517460901113943,
+      "amp_rel_err": -0.15125491566661625,
+      "passed": true
+    },
+    {
+      "x_leak_m": 350.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.7,
+      "delay_est_s": 0.6992427184701222,
+      "delay_err_s": -0.0007572815298777513,
+      "amp_rel_err": -0.15030014632956348,
+      "passed": true
+    },
+    {
+      "x_leak_m": 350.0,
+      "sensor": "S5",
+      "delay_theory_s": 1.1,
+      "delay_est_s": 1.100027465242119,
+      "delay_err_s": 2.746524211882928e-05,
+      "amp_rel_err": -0.14729558402131004,
+      "passed": true
+    },
+    {
+      "x_leak_m": 450.0,
+      "sensor": "S3",
+      "delay_theory_s": 0.1,
+      "delay_est_s": 0.09782261142886765,
+      "delay_err_s": -0.002177388571132352,
+      "amp_rel_err": -0.15322318194055787,
+      "passed": true
+    },
+    {
+      "x_leak_m": 450.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.5,
+      "delay_est_s": 0.4991730306332154,
+      "delay_err_s": -0.0008269693667846134,
+      "amp_rel_err": -0.14973540584458894,
+      "passed": true
+    },
+    {
+      "x_leak_m": 450.0,
+      "sensor": "S5",
+      "delay_theory_s": 0.9,
+      "delay_est_s": 0.9000176084485992,
+      "delay_err_s": 1.760844859921562e-05,
+      "amp_rel_err": -0.14632465363154737,
+      "passed": true
+    },
+    {
+      "x_leak_m": 550.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.3,
+      "delay_est_s": 0.2990972437670351,
+      "delay_err_s": -0.0009027562329648742,
+      "amp_rel_err": -0.14916884276293627,
+      "passed": true
+    },
+    {
+      "x_leak_m": 550.0,
+      "sensor": "S5",
+      "delay_theory_s": 0.7,
+      "delay_est_s": 0.7000072663336753,
+      "delay_err_s": 7.266333675315373e-06,
+      "amp_rel_err": -0.14535296609075882,
+      "passed": true
+    },
+    {
+      "x_leak_m": 650.0,
+      "sensor": "S4",
+      "delay_theory_s": 0.1,
+      "delay_est_s": 0.09895379313000208,
+      "delay_err_s": -0.0010462068699979288,
+      "amp_rel_err": -0.1485196303694236,
+      "passed": true
+    },
+    {
+      "x_leak_m": 650.0,
+      "sensor": "S5",
+      "delay_theory_s": 0.5,
+      "delay_est_s": 0.4999969125302186,
+      "delay_err_s": -3.0874697813931817e-06,
+      "amp_rel_err": -0.14438167265628318,
+      "passed": true
+    },
+    {
+      "x_leak_m": 750.0,
+      "sensor": "S5",
+      "delay_theory_s": 0.3,
+      "delay_est_s": 0.2999741226398884,
+      "delay_err_s": -2.5877360111614678e-05,
+      "amp_rel_err": -0.14332763307556787,
+      "passed": true
+    },
+    {
+      "x_leak_m": 850.0,
+      "sensor": "S5",
+      "delay_theory_s": 0.1,
+      "delay_est_s": 0.09995418990793466,
+      "delay_err_s": -4.5810092065348695e-05,
+      "amp_rel_err": -0.14167968422317995,
+      "passed": true
+    }
+  ],
+  "noise_free": [
+    {
+      "x_leak_m": 400.0,
+      "x_hat_m": 400.0,
+      "error_m": 0.0,
+      "d_leak_est_m": 0.004949417664990154,
+      "per_sensor": {
+        "S3": {
+          "delay_est_s": 0.198,
+          "delay_theory_s": 0.2
+        },
+        "S4": {
+          "delay_est_s": 0.598,
+          "delay_theory_s": 0.6
+        },
+        "S5": {
+          "delay_est_s": 0.998,
+          "delay_theory_s": 1.0
+        }
+      }
+    },
+    {
+      "x_leak_m": 150.0,
+      "x_hat_m": 150.0,
+      "error_m": 0.0,
+      "d_leak_est_m": 0.00497738127691415,
+      "per_sensor": {
+        "S2": {
+          "delay_est_s": 0.298,
+          "delay_theory_s": 0.3
+        },
+        "S3": {
+          "delay_est_s": 0.7,
+          "delay_theory_s": 0.7
+        },
+        "S4": {
+          "delay_est_s": 1.1,
+          "delay_theory_s": 1.1
+        },
+        "S5": {
+          "delay_est_s": 1.5,
+          "delay_theory_s": 1.5
+        }
+      }
+    },
+    {
+      "x_leak_m": 250.0,
+      "x_hat_m": 250.0,
+      "error_m": 0.0,
+      "d_leak_est_m": 0.004969836581456717,
+      "per_sensor": {
+        "S2": {
+          "delay_est_s": 0.1,
+          "delay_theory_s": 0.1
+        },
+        "S3": {
+          "delay_est_s": 0.5,
+          "delay_theory_s": 0.5
+        },
+        "S4": {
+          "delay_est_s": 0.9,
+          "delay_theory_s": 0.9
+        },
+        "S5": {
+          "delay_est_s": 1.3,
+          "delay_theory_s": 1.3
+        }
+      }
+    },
+    {
+      "x_leak_m": 350.0,
+      "x_hat_m": 350.0,
+      "error_m": 0.0,
+      "d_leak_est_m": 0.004958439068768429,
+      "per_sensor": {
+        "S3": {
+          "delay_est_s": 0.298,
+          "delay_theory_s": 0.3
+        },
+        "S4": {
+          "delay_est_s": 0.7,
+          "delay_theory_s": 0.7
+        },
+        "S5": {
+          "delay_est_s": 1.1,
+          "delay_theory_s": 1.1
+        }
+      }
+    },
+    {
+      "x_leak_m": 450.0,
+      "x_hat_m": 450.0,
+      "error_m": 0.0,
+      "d_leak_est_m": 0.0049429393643265675,
+      "per_sensor": {
+        "S3": {
+          "delay_est_s": 0.098,
+          "delay_theory_s": 0.1
+        },
+        "S4": {
+          "delay_est_s": 0.498,
+          "delay_theory_s": 0.5
+        },
+        "S5": {
+          "delay_est_s": 0.898,
+          "delay_theory_s": 0.9
+        }
+      }
+    },
+    {
+      "x_leak_m": 550.0,
+      "x_hat_m": 551.0,
+      "error_m": 1.0,
+      "d_leak_est_m": 0.00493283221319993,
+      "per_sensor": {
+        "S4": {
+          "delay_est_s": 0.298,
+          "delay_theory_s": 0.3
+        },
+        "S5": {
+          "delay_est_s": 0.696,
+          "delay_theory_s": 0.7
+        }
+      }
+    },
+    {
+      "x_leak_m": 650.0,
+      "x_hat_m": 652.0,
+      "error_m": 2.0,
+      "d_leak_est_m": 0.004933611008640244,
+      "per_sensor": {
+        "S4": {
+          "delay_est_s": 0.094,
+          "delay_theory_s": 0.1
+        },
+        "S5": {
+          "delay_est_s": 0.494,
+          "delay_theory_s": 0.5
+        }
+      }
+    },
+    {
+      "x_leak_m": 750.0,
+      "x_hat_m": 755.0,
+      "error_m": 5.0,
+      "d_leak_est_m": 0.004923616435699943,
+      "per_sensor": {
+        "S5": {
+          "delay_est_s": 0.292,
+          "delay_theory_s": 0.3
+        }
+      }
+    },
+    {
+      "x_leak_m": 850.0,
+      "x_hat_m": 856.0,
+      "error_m": 6.0,
+      "d_leak_est_m": 0.004915562717154622,
+      "per_sensor": {
+        "S5": {
+          "delay_est_s": 0.092,
+          "delay_theory_s": 0.1
+        }
+      }
+    }
+  ],
+  "primary_per_position": [
+    {
+      "x_leak_m": 150.0,
+      "n": 100,
+      "median_abs_error_m": 13.0,
+      "p90_abs_error_m": 32.300000000000026,
+      "bias_m": -0.98,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 250.0,
+      "n": 100,
+      "median_abs_error_m": 10.0,
+      "p90_abs_error_m": 25.0,
+      "bias_m": 0.62,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 350.0,
+      "n": 100,
+      "median_abs_error_m": 7.0,
+      "p90_abs_error_m": 19.0,
+      "bias_m": -0.03,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 450.0,
+      "n": 100,
+      "median_abs_error_m": 6.0,
+      "p90_abs_error_m": 15.0,
+      "bias_m": 1.26,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 550.0,
+      "n": 100,
+      "median_abs_error_m": 5.0,
+      "p90_abs_error_m": 15.0,
+      "bias_m": 1.46,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 650.0,
+      "n": 100,
+      "median_abs_error_m": 5.0,
+      "p90_abs_error_m": 13.0,
+      "bias_m": 1.9,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 750.0,
+      "n": 100,
+      "median_abs_error_m": 7.0,
+      "p90_abs_error_m": 15.0,
+      "bias_m": 3.81,
+      "detection_rate": 1.0
+    },
+    {
+      "x_leak_m": 850.0,
+      "n": 100,
+      "median_abs_error_m": 7.0,
+      "p90_abs_error_m": 15.100000000000009,
+      "bias_m": 5.95,
+      "detection_rate": 1.0
+    }
+  ],
+  "primary_pooled": {
+    "median_abs_error_m": 7.0,
+    "p90_abs_error_m": 20.0,
+    "detection_rate": 1.0,
+    "false_alarm_rate": 0.004,
+    "threshold": 14.896248434701965
+  },
+  "secondary": [
+    {
+      "factor": "d_leak_m",
+      "value": 0.0025,
+      "median_abs_error_m": 32.0,
+      "p90_abs_error_m": 115.0,
+      "detection_rate": 0.875
+    },
+    {
+      "factor": "d_leak_m",
+      "value": 0.004,
+      "median_abs_error_m": 10.0,
+      "p90_abs_error_m": 30.0,
+      "detection_rate": 0.9875
+    },
+    {
+      "factor": "d_leak_m",
+      "value": 0.008,
+      "median_abs_error_m": 4.0,
+      "p90_abs_error_m": 10.0,
+      "detection_rate": 1.0
+    },
+    {
+      "factor": "noise_std_Pa",
+      "value": 500.0,
+      "median_abs_error_m": 4.0,
+      "p90_abs_error_m": 10.100000000000023,
+      "detection_rate": 1.0
+    },
+    {
+      "factor": "noise_std_Pa",
+      "value": 2000.0,
+      "median_abs_error_m": 15.0,
+      "p90_abs_error_m": 40.0,
+      "detection_rate": 0.95
+    },
+    {
+      "factor": "noise_std_Pa",
+      "value": 5000.0,
+      "median_abs_error_m": 37.0,
+      "p90_abs_error_m": 120.20000000000005,
+      "detection_rate": 0.853125
+    },
+    {
+      "factor": "n_test_records",
+      "value": 4,
+      "median_abs_error_m": 5.0,
+      "p90_abs_error_m": 12.0,
+      "detection_rate": 1.0
+    },
+    {
+      "factor": "n_test_records",
+      "value": 16,
+      "median_abs_error_m": 3.0,
+      "p90_abs_error_m": 9.0,
+      "detection_rate": 1.0
+    }
+  ],
+  "mismatch": [
+    {
+      "case": "wave_speed_minus_1pct",
+      "error_m_at_350": 5.0,
+      "error_m_at_650": 5.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "wave_speed_plus_1pct",
+      "error_m_at_350": -4.0,
+      "error_m_at_650": -1.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "reference_V0_plus_1pct",
+      "error_m_at_350": 564.0,
+      "error_m_at_650": 181.0,
+      "false_alarm_rate": 1.0
+    },
+    {
+      "case": "reference_closure_time_plus_10ms",
+      "error_m_at_350": 8.0,
+      "error_m_at_650": -28.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "test_friction_plus_10pct",
+      "error_m_at_350": -14.0,
+      "error_m_at_650": 3.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "sensor_gain_drift_0p3pct",
+      "error_m_at_350": -68.0,
+      "error_m_at_650": -39.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "reference_V0_minus_1pct",
+      "error_m_at_350": -325.0,
+      "error_m_at_650": -625.0,
+      "false_alarm_rate": 0.0
+    },
+    {
+      "case": "reference_closure_time_minus_10ms",
+      "error_m_at_350": 625.0,
+      "error_m_at_650": 325.0,
+      "false_alarm_rate": 1.0
+    },
+    {
+      "case": "test_friction_minus_10pct",
+      "error_m_at_350": 13.0,
+      "error_m_at_650": 1.0,
+      "false_alarm_rate": 0.4
+    },
+    {
+      "case": "sensor_gain_drift_minus_0p3pct",
+      "error_m_at_350": 66.0,
+      "error_m_at_650": 41.0,
+      "false_alarm_rate": 1.0
+    }
+  ]
+}

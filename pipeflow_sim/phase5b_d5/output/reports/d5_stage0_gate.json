@@ -1,0 +1,74 @@
+{
+  "diagnostic_nonlinear_echo_shape": {
+    "effective_R_over_linear_R_at_start_and_end_of_ramp": {
+      "S3": [
+        0.9931675851334243,
+        0.8505367906360333
+      ],
+      "S4": [
+        0.9894584171197767,
+        0.8492560218844627
+      ],
+      "S5": [
+        0.9865224707858347,
+        0.955116397792061
+      ]
+    },
+    "reading": "effective reflection falls as the step grows (orifice nonlinearity), so the echo is not a scaled copy of the direct wave; scaled-copy delay estimators read it early",
+    "used_by_gate": false
+  },
+  "passed": false,
+  "per_sensor": {
+    "S3": {
+      "amp_rel_err": -0.15461078643370108,
+      "amplitude_pass": true,
+      "delay_err_s": -0.013999645573936764,
+      "delay_pass": false,
+      "pass_": false
+    },
+    "S4": {
+      "amp_rel_err": -0.15220727952686283,
+      "amplitude_pass": true,
+      "delay_err_s": -0.013168327394420087,
+      "delay_pass": false,
+      "pass_": false
+    },
+    "S5": {
+      "amp_rel_err": -0.06323707879330857,
+      "amplitude_pass": true,
+      "delay_err_s": -0.0019176282406790923,
+      "delay_pass": true,
+      "pass_": true
+    }
+  },
+  "required_sensors": [
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "stage": 0,
+  "theory": {
+    "R_L_linear": -0.006845262658408859,
+    "T_L_linear": 0.9931547373415912,
+    "amp_theory_Pa": 2049.882355687117,
+    "joukowsky_step_Pa": 299460.0,
+    "leak_steady_flow_m3s": 0.00034220794809289843,
+    "leak_steady_head_m": 40.27522935779842,
+    "secant": {
+      "R_L_secant": -0.005895532399099171,
+      "amp_secant_Pa": 1765.4761322342376,
+      "dH_leak_m": 30.36969727548916,
+      "dQ_leak_m3s": 0.00011101466263157097,
+      "note": "Diagnostic only: shows how much of the deviation from linear theory is orifice nonlinearity.",
+      "used_by_gate": false,
+      "zeta_secant": 0.005930495829404145
+    },
+    "zeta_linear": 0.006892443242763752
+  },
+  "thresholds": {
+    "amplitude_rel_tol": 0.2,
+    "delay_abs_tol_s": 0.005
+  },
+  "thresholds_changed_after_results": false,
+  "verdict": "FAIL: Option A stops here; report as negative result"
+}

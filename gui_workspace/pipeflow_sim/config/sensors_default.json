@@ -1,0 +1,24 @@
+{
+  "device": "Festo SPAN-P10R-G18M-PNLK-PNVBA-L1 (part 8035533)",
+  "warning": "Rated for compressed air and inert gases only. Used here as a SIMULATION SURROGATE; do not install on a water rig.",
+  "positions_m": [100, 300, 500, 700, 900],
+  "seed": 2024,
+  "clock_offsets_s": [0, 0, 0, 0, 0],
+  "spec": {
+    "p_min_Pa": 0.0, "p_max_Pa": 1000000.0, "p_overload_Pa": 1500000.0,
+    "accuracy_pct_fs": 1.5, "repeatability_pct_fs": 0.3, "tempco_pct_fs_per_K": 0.05,
+    "delta_T_K": 0.0, "noise_std_Pa": 1000.0, "tau_s": 0.001, "bits": 16, "fs_Hz": 200.0
+  },
+  "provenance": {
+    "p_min_Pa, p_max_Pa, p_overload_Pa": "datasheet 8035533",
+    "accuracy_pct_fs": "datasheet: +/-1.5 %FS (manual 8035566: at room temperature; +/-3 %FS over full temperature range)",
+    "repeatability_pct_fs": "datasheet: +/-0.3 %FS (manual: with filter OFF)",
+    "tempco_pct_fs_per_K": "datasheet: 0.05 %FS/K (manual: typical); sign assumed positive",
+    "delta_T_K": "ASSUMPTION: temperature difference from reference",
+    "noise_std_Pa": "ASSUMPTION: +/-3 kPa repeatability read as 3 sigma; repeatability is not a noise specification",
+    "tau_s": "ASSUMPTION: not published for the analogue output. Manual gives switching output typ 2 ms / max 4 ms and filter OFF, 2 ... 1024 ms",
+    "bits": "ASSUMPTION: external 16-bit DAQ spanning exactly the measuring range on the analogue output",
+    "fs_Hz": "ASSUMPTION: external DAQ rate, equal to baseline solver rate",
+    "positions_m, seed, clock_offsets_s": "ASSUMPTION"
+  }
+}

@@ -1,0 +1,243 @@
+{
+ "default": {
+  "overrides": {},
+  "shape": [
+   3001,
+   201
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 200,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.02,
+   "leak_enabled": true,
+   "x_leak": 400.0,
+   "d_leak": 0.005,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": false,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 0.5,
+   "valve_closure_start": 0.0,
+   "t_end": 15.0,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ },
+ "noleak": {
+  "overrides": {
+   "leak_enabled": false
+  },
+  "shape": [
+   3001,
+   201
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 200,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.02,
+   "leak_enabled": false,
+   "x_leak": 400.0,
+   "d_leak": 0.005,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": false,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 0.5,
+   "valve_closure_start": 0.0,
+   "t_end": 15.0,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ },
+ "joukowsky": {
+  "overrides": {
+   "f": 0.0,
+   "leak_enabled": false,
+   "valve_closure_time": 0.0,
+   "t_end": 4.025
+  },
+  "shape": [
+   806,
+   201
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 200,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.0,
+   "leak_enabled": false,
+   "x_leak": 400.0,
+   "d_leak": 0.005,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": false,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 0.0,
+   "valve_closure_start": 0.0,
+   "t_end": 4.025,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ },
+ "instant_leak": {
+  "overrides": {
+   "valve_closure_time": 0.0,
+   "t_end": 6.0
+  },
+  "shape": [
+   1201,
+   201
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 200,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.02,
+   "leak_enabled": true,
+   "x_leak": 400.0,
+   "d_leak": 0.005,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": false,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 0.0,
+   "valve_closure_start": 0.0,
+   "t_end": 6.0,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ },
+ "N100_slow": {
+  "overrides": {
+   "N": 100,
+   "valve_closure_time": 2.0,
+   "t_end": 8.0,
+   "d_leak": 0.015
+  },
+  "shape": [
+   801,
+   101
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 100,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.02,
+   "leak_enabled": true,
+   "x_leak": 400.0,
+   "d_leak": 0.015,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": false,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 2.0,
+   "valve_closure_start": 0.0,
+   "t_end": 8.0,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ },
+ "inflow_allowed": {
+  "overrides": {
+   "leak_inflow_allowed": true,
+   "valve_closure_time": 0.1,
+   "t_end": 6.0
+  },
+  "shape": [
+   1201,
+   201
+  ],
+  "params": {
+   "L": 1000.0,
+   "D": 0.2,
+   "a": 1000.0,
+   "N": 200,
+   "rho": 998.2,
+   "mu": 0.001002,
+   "f": 0.02,
+   "leak_enabled": true,
+   "x_leak": 400.0,
+   "d_leak": 0.005,
+   "Cd_leak": 0.62,
+   "H_ext": 0.0,
+   "leak_inflow_allowed": true,
+   "V0": 0.3,
+   "H_end": 40.0,
+   "valve_closure_time": 0.1,
+   "valve_closure_start": 0.0,
+   "t_end": 6.0,
+   "sensors_x": [
+    100.0,
+    300.0,
+    500.0,
+    700.0,
+    900.0
+   ],
+   "vapour_pressure_Pa": 2339.0,
+   "atm_pressure_Pa": 101325.0,
+   "mach_flag": 0.01
+  }
+ }
+}

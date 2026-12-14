@@ -1,0 +1,9 @@
+{
+  "note": "Synthetic test cases. Read ONLY by localization_validation.py.",
+  "truth_N": 1000, "d_leak": 0.005, "positions_m": [137, 263, 437, 581, 712, 868],
+  "sensor_positions_m": [100, 300, 500, 700, 900], "seeds_per_position": 50, "no_leak_trials": 100,
+  "threshold_N": 400, "threshold_trials": 200,
+  "seed_base_leak": 10000, "seed_base_noleak": 20000, "seed_base_threshold": 50000,
+  "criteria": {"min_detection_rate": 0.95, "max_false_alarm_rate": 0.05, "max_median_abs_error_m": 10.0,
+               "max_p95_abs_error_m": 25.0, "nominal_ci_level": 0.95, "min_coverage_wilson_lower": 0.90, "min_coverage_trials": 300}
+}

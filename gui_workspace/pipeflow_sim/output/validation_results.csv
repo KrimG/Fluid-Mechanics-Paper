@@ -1,0 +1,66 @@
+test,quantity,expected,simulated,abs_error,rel_error,criterion,status,note
+T1,"max |H(t)-H(0)| over 2000 steps, all nodes [m]",0,1.43529633e-12,1.43529633e-12,,max drift < 1e-9 m / 1e-12 m3/s,PASS,
+T1,max |Q_up(t)-Q_up(0)| [m3/s],0,1.78676518e-16,1.78676518e-16,,max drift < 1e-9 m / 1e-12 m3/s,PASS,
+T1,max |Q_dn(t)-Q_dn(0)| [m3/s],0,1.78676518e-16,1.78676518e-16,,max drift < 1e-9 m / 1e-12 m3/s,PASS,
+T1,max |Q_leak(t)-Q_leak(0)| [m3/s],0,4.01154804e-18,4.01154804e-18,,max drift < 1e-9 m / 1e-12 m3/s,PASS,
+T1,steady flow reach 1 - reach 2 - Q_leak [m3/s],0,-2.16840434e-19,2.16840434e-19,,|res| < 1e-15,PASS,
+T1,inlet-side vs valve-side H_leak difference [m] (independent root solve),0,-2.55795385e-13,2.55795385e-13,,|diff| < 1e-9,PASS,
+T2,"dP at valve, step 1 [Pa]  (theory rho*a*V0)",299460,299460,0,0,rel err < 1e-9,PASS,
+T2,max |dP(n) - rho a V0| over n=1..2N [Pa],0,0,0,,< 1e-6 Pa,PASS,
+T2,dH at valve [m]  (theory a V0/g),30.5810398,30.5810398,0,0,rel err < 1e-9,PASS,
+T2,step at which valve head first drops below H0 (theory 2N+1),401,401,0,0,exact,PASS,"closure acts at step n=1 (t=dt), so every event is one step later than the naive distance count"
+T2,step at which valve head returns above H0 (theory 4N+1: period 4L/a),801,801,0,0,exact,PASS,
+T3,max |arrival step - expected| over x=100..900 m (expected = 1+(N-i)),0,0,0,,= 0 steps,PASS,
+T3,wave speed from linear fit of arrival time vs distance [m/s],1000,1000,0,0,rel err < 1e-6,PASS,
+T3,fit intercept [s] (= dt: closure takes effect at step 1),0.005,0.005,1.73472348e-18,3.46944695e-16,|err| < 1e-9 s,PASS,"arrival time = dt + (L-x)/a; the offset dt is the discrete closure timing, not a speed error"
+T4,max |Q_up - Q_dn - Q_leak| in full transient run [m3/s],0,2.78639958e-17,2.78639958e-17,,< 1e-15 m3/s (flows ~3e-4),PASS,relative to max Q_leak (4.533e-04): 6.15e-14
+T4,"random node test (n=20000, 3782 with S<0, allow_inflow=False): max |Q_up-Q_dn-Q_L| [m3/s]",0,3.15502832e-17,3.15502832e-17,,< 1e-15 m3/s,PASS,
+T4,random node test: orifice-law residual |Q_L - K_L sgn(h) sqrt|h|| (allow_inflow=False) [m3/s],0,0,0,,< 1e-15 m3/s,PASS,
+T4,"random node test (n=20000, 3782 with S<0, allow_inflow=True): max |Q_up-Q_dn-Q_L| [m3/s]",0,3.15502832e-17,3.15502832e-17,,< 1e-15 m3/s,PASS,
+T4,random node test: orifice-law residual |Q_L - K_L sgn(h) sqrt|h|| (allow_inflow=True) [m3/s],0,0,0,,< 1e-15 m3/s,PASS,
+T5,"R_L: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)",-0.00614793056,-0.00614641317,1.51739307e-06,0.000246813632,small step: rel err < 1%; large step: info only,PASS,
+T5,"T_L: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)",0.993852069,0.993853587,1.51739307e-06,1.52677961e-06,small step: rel err < 0.1%; large step: info only,PASS,
+T5,"1+R-T consistency: leak 5 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.006186)",0,0,0,,|.| < 1e-9 (small step),PASS,
+T5,"R_L: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)",-0.00614793056,-0.00600318095,0.000144749615,0.0235444452,small step: rel err < 1%; large step: info only,INFO,step is 10% of H0: linear theory expected to deviate (nonlinear leak)
+T5,"T_L: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)",0.993852069,0.993996819,0.000144749615,0.00014564503,small step: rel err < 0.1%; large step: info only,INFO,
+T5,"1+R-T consistency: leak 5 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.006186)",0,0,0,,|.| < 1e-9 (small step),INFO,
+T5,"R_L: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)",-0.0527375602,-0.0527257351,1.18251291e-05,0.000224225941,small step: rel err < 1%; large step: info only,PASS,
+T5,"T_L: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)",0.94726244,0.947274265,1.18251291e-05,1.24834772e-05,small step: rel err < 0.1%; large step: info only,PASS,
+T5,"1+R-T consistency: leak 15 mm, step 0.05 m (f=0, H_end=50 m, zeta=0.05567)",0,0,0,,|.| < 1e-9 (small step),PASS,
+T5,"R_L: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)",-0.0527375602,-0.0516047929,0.00113276726,0.0214793263,small step: rel err < 1%; large step: info only,INFO,step is 10% of H0: linear theory expected to deviate (nonlinear leak)
+T5,"T_L: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)",0.94726244,0.948395207,0.00113276726,0.00119583255,small step: rel err < 0.1%; large step: info only,INFO,
+T5,"1+R-T consistency: leak 15 mm, step 5.0 m (f=0, H_end=50 m, zeta=0.05567)",0,0,0,,|.| < 1e-9 (small step),INFO,
+T6,"max |cum(Qin-Qout-QL)dt - dStorage| [m3], main (f=0.02, 5 mm leak, Tc=0.5 s)",0,3.30306598e-07,3.30306598e-07,,main case: residual < 1e-3 of max |dStorage| (declared criterion),PASS,max |dStorage| = 8.243e-03 m3; ratio = 4.01e-05; final residual = -6.020e-08 m3
+T6,"max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0, leak",0,3.81639165e-17,3.81639165e-17,,main case: residual < 1e-3 of max |dStorage| (declared criterion),INFO,max |dStorage| = 8.227e-03 m3; ratio = 4.64e-15; final residual = 2.689e-17 m3
+T6,"max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0.02, no leak",0,3.22623306e-07,3.22623306e-07,,main case: residual < 1e-3 of max |dStorage| (declared criterion),INFO,max |dStorage| = 8.281e-03 m3; ratio = 3.90e-05; final residual = -1.794e-07 m3
+T6,"max |cum(Qin-Qout-QL)dt - dStorage| [m3], diagnostic: f=0, no leak",0,5.11743425e-17,5.11743425e-17,,main case: residual < 1e-3 of max |dStorage| (declared criterion),INFO,max |dStorage| = 8.266e-03 m3; ratio = 6.19e-15; final residual = -3.556e-17 m3
+T7,"V0=0.05 N=100 (dx=10.00 m, dt=10.00 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.551532961,0.00153296133,0.00278720241,|err| <= dt,PASS,theory = (L-x_s)/a + Tc/2
+T7,N=100: 50% arrival of leak reflection at x=500 m [s],0.75,0.750658138,0.00065813822,0.000877517626,|err| <= dt,PASS,theory = (L+x_s-2x_L)/a + Tc/2
+T7,"V0=0.05 N=100: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,400.437412,0.437411554,0.00109352888,|err| <= dx/2,PASS,
+T7,V0=0.05 N=100: leak-reflection plateau amplitude at x=500 m [m],-0.0338184029,-0.0338283845,9.98159667e-06,0.00029515281,info (vs N=400),INFO,
+T7,"V0=0.05 N=200 (dx=5.00 m, dt=5.00 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.551537578,0.00153757813,0.00279559659,|err| <= dt,PASS,theory = (L-x_s)/a + Tc/2
+T7,N=200: 50% arrival of leak reflection at x=500 m [s],0.75,0.750656682,0.000656681882,0.000875575843,|err| <= dt,PASS,theory = (L+x_s-2x_L)/a + Tc/2
+T7,"V0=0.05 N=200: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,400.440448,0.440448122,0.0011011203,|err| <= dx/2,PASS,
+T7,V0=0.05 N=200: leak-reflection plateau amplitude at x=500 m [m],-0.0338184029,-0.0338216886,3.28571318e-06,9.71575501e-05,info (vs N=400),INFO,
+T7,"V0=0.05 N=400 (dx=2.50 m, dt=2.50 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.55153988,0.00153988048,0.00279978269,|err| <= dt,PASS,theory = (L-x_s)/a + Tc/2
+T7,N=400: 50% arrival of leak reflection at x=500 m [s],0.75,0.75065683,0.000656830037,0.000875773383,|err| <= dt,PASS,theory = (L+x_s-2x_L)/a + Tc/2
+T7,"V0=0.05 N=400: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,400.441525,0.441525222,0.00110381305,|err| <= dx/2,PASS,
+T7,V0=0.05 N=400: leak-reflection plateau amplitude at x=500 m [m],-0.0338184029,-0.0338184029,0,0,info (vs N=400),INFO,
+T7,V0=0.05 N=100 vs N=400: max |dH| of head trace at x=500 m on common times [m],0,6.63085108e-05,6.63085108e-05,,info,INFO,rms = 3.930e-05 m
+T7,V0=0.05 N=200 vs N=400: max |dH| of head trace at x=500 m on common times [m],0,2.08106929e-05,2.08106929e-05,,info,INFO,rms = 1.357e-05 m
+T7,V0=0.05: error decreases with refinement (max|dH| N=100 >= N=200),1,1,0,0,N=100 error >= N=200 error,PASS,ratio e100/e200 = 3.19
+T7b,"V0=0.3 N=100 (dx=10.00 m, dt=10.00 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.557533267,0.00753326675,0.0136968486,|err| <= dt,INFO,theory = (L-x_s)/a + Tc/2
+T7b,N=100: 50% arrival of leak reflection at x=500 m [s],0.75,0.75403459,0.00403459018,0.00537945357,|err| <= dt,INFO,theory = (L+x_s-2x_L)/a + Tc/2
+T7b,"V0=0.3 N=100: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,401.749338,1.74933828,0.00437334571,|err| <= dx/2,INFO,
+T7b,V0=0.3 N=100: leak-reflection plateau amplitude at x=500 m [m],-0.178952664,-0.179006943,5.42793965e-05,0.000303317064,info (vs N=400),INFO,
+T7b,"V0=0.3 N=200 (dx=5.00 m, dt=5.00 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.55756994,0.00756994033,0.0137635279,|err| <= dt,INFO,theory = (L-x_s)/a + Tc/2
+T7b,N=200: 50% arrival of leak reflection at x=500 m [s],0.75,0.754063474,0.0040634743,0.00541796573,|err| <= dt,INFO,theory = (L+x_s-2x_L)/a + Tc/2
+T7b,"V0=0.3 N=200: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,401.753233,1.75323302,0.00438308254,|err| <= dx/2,INFO,
+T7b,V0=0.3 N=200: leak-reflection plateau amplitude at x=500 m [m],-0.178952664,-0.17896955,1.68866894e-05,9.43640013e-05,info (vs N=400),INFO,
+T7b,"V0=0.3 N=400 (dx=2.50 m, dt=2.50 ms): 50% arrival of direct front at x=500 m [s]",0.55,0.557588214,0.00758821408,0.0137967529,|err| <= dt,INFO,theory = (L-x_s)/a + Tc/2
+T7b,N=400: 50% arrival of leak reflection at x=500 m [s],0.75,0.754065493,0.00406549342,0.00542065789,|err| <= dt,INFO,theory = (L+x_s-2x_L)/a + Tc/2
+T7b,"V0=0.3 N=400: leak position from reflection lag, x_L = x_s - a*lag/2 [m]",400,401.76136,1.76136033,0.00440340083,|err| <= dx/2,INFO,
+T7b,V0=0.3 N=400: leak-reflection plateau amplitude at x=500 m [m],-0.178952664,-0.178952664,0,0,info (vs N=400),INFO,
+T7b,V0=0.3 N=100 vs N=400: max |dH| of head trace at x=500 m on common times [m],0,0.00213539396,0.00213539396,,info,INFO,rms = 1.234e-03 m
+T7b,V0=0.3 N=200 vs N=400: max |dH| of head trace at x=500 m on common times [m],0,0.000662162178,0.000662162178,,info,INFO,rms = 4.261e-04 m
+T7b,V0=0.3: error decreases with refinement (max|dH| N=100 >= N=200),1,1,0,0,N=100 error >= N=200 error,INFO,ratio e100/e200 = 3.22

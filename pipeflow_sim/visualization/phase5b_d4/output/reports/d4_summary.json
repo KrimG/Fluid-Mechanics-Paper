@@ -1,0 +1,171 @@
+{
+ "module": "D4",
+ "dataset": "existing Phase 3 simulated measurements, via D3 outputs",
+ "scope": "propagation-delay evaluation only; no leak localisation",
+ "lag_sign_convention": "lag = t_B - t_A; negative: B receives the corresponding wave earlier than A",
+ "reference": {
+  "wave_speed_mps": 1000.0,
+  "propagation_direction": -1,
+  "nature": "declared simulation parameter, not an independent measurement"
+ },
+ "timing": {
+  "sampling_interval_s": 0.005,
+  "sampling_frequency_Hz": 200.0,
+  "sensitivity_fraction_of_sample": 0.5,
+  "sensitivity_half_width_s": 0.0025,
+  "sensitivity_label": "deterministic half-sample timing-resolution sensitivity envelope; NOT a statistical confidence interval"
+ },
+ "counts": {
+  "pairs": 10,
+  "valid": 6,
+  "inconclusive": 4,
+  "rejected": 0
+ },
+ "tolerances": {
+  "d3_d4_agreement_s": 0.001,
+  "d2_comparison_s": 0.005,
+  "d2_d3_onset_match_s": 1e-09,
+  "speed_match_rel": 1e-09
+ },
+ "interpolation": {
+  "n_curves_interpolated": 10,
+  "status_counts": {
+   "interpolated": 10
+  },
+  "max_abs_subsample_offset_samples": 0.3741554609278164,
+  "max_abs_d3_d4_difference_s": 1.6149229176143365e-10,
+  "pairs_d3_d4_disagree": []
+ },
+ "accepted_delay_range_s": {
+  "min_abs": 0.1990019725527354,
+  "max_abs": 0.6000476546093695
+ },
+ "delay_error_valid_pairs": {
+  "delay_error_ms": {
+   "n": 6,
+   "mean": -0.19048908764594807,
+   "median": -0.2675418357870052,
+   "min": -1.1472443535879284,
+   "max": 0.903828202904966,
+   "max_abs": 1.1472443535879284,
+   "rms": 0.8033708611605623
+  },
+  "relative_error": {
+   "n": 6,
+   "mean": -0.0008774968250948989,
+   "median": -0.0013943432675103211,
+   "min": -0.0049901372363229946,
+   "max": 0.0031679637182294162,
+   "max_abs": 0.0049901372363229946,
+   "rms": 0.003075849164770673
+  },
+  "delay_error_samples": {
+   "n": 6,
+   "mean": -0.038097817529189615,
+   "median": -0.05350836715740104,
+   "min": -0.22944887071758568,
+   "max": 0.1807656405809932,
+   "max_abs": 0.22944887071758568,
+   "rms": 0.16067417223211244
+  },
+  "definition": "delay error = |accepted lag| - theoretical delay; positive means a longer measured delay",
+  "note": "descriptive statistics over dependent pairs"
+ },
+ "apparent_speed_valid_pairs": {
+  "pooled": {
+   "n": 6,
+   "mean_mps": 1000.886979364856,
+   "median_mps": 1001.3984712819523,
+   "min_mps": 996.8420405826284,
+   "max_mps": 1005.0151635909042,
+   "std_mps": 3.2343743497715414
+  },
+  "through_origin_fit": {
+   "n": 6,
+   "speed_mps": 1000.3228645723418,
+   "slope_s_per_m": 0.0009996772396355452,
+   "rms_delay_residual_s": 0.0007946790799940041
+  },
+  "speed_error_mps": {
+   "n": 6,
+   "mean": 0.8869793648559607,
+   "median": 1.398471281952311,
+   "min": -3.1579594173715577,
+   "max": 5.015163590904194,
+   "max_abs": 5.015163590904194,
+   "rms": 3.0829174909053845
+  },
+  "note": "descriptive; overlapping pairs are dependent; no confidence interval is attached"
+ },
+ "timing_sensitivity": {
+  "label": "deterministic half-sample timing-resolution sensitivity envelope; NOT a statistical confidence interval",
+  "n_reference_inside_envelope": 6,
+  "n_valid": 6,
+  "pairs_reference_outside": []
+ },
+ "d2_comparison": {
+  "note": "D2 onset differences are a separate quantity from cross-correlation delays",
+  "xcorr_minus_d2_ms": {
+   "n": 6,
+   "mean": 1.1836451766393945,
+   "median": 1.5079909747560265,
+   "min": -1.2351609921442686,
+   "max": 3.0120248401687144,
+   "max_abs": 3.0120248401687144,
+   "rms": 1.9974970633364002
+  },
+  "flag_threshold_s": 0.005,
+  "pairs_above_threshold": []
+ },
+ "inconclusive_pairs_preserved": [
+  {
+   "pair": "S1-S2",
+   "d3_candidate_lag_s": -0.1968707771431468,
+   "d4_interp_lag_s": -0.1968707773046391,
+   "note": "D3 inconclusive; no accepted delay, speed or error is computed. D3 explanation: reflection reaches the nearer-reservoir sensor 0.20 s after arrival, before the 0.5 s closure ramp is complete; ambiguous: a second peak or plateau is nearly as strong"
+  },
+  {
+   "pair": "S1-S3",
+   "d3_candidate_lag_s": -0.3953816552002066,
+   "d4_interp_lag_s": -0.3953816552039195,
+   "note": "D3 inconclusive; no accepted delay, speed or error is computed. D3 explanation: reflection reaches the nearer-reservoir sensor 0.20 s after arrival, before the 0.5 s closure ramp is complete"
+  },
+  {
+   "pair": "S1-S4",
+   "d3_candidate_lag_s": -0.5966911841516866,
+   "d4_interp_lag_s": -0.5966911843038115,
+   "note": "D3 inconclusive; no accepted delay, speed or error is computed. D3 explanation: reflection reaches the nearer-reservoir sensor 0.20 s after arrival, before the 0.5 s closure ramp is complete"
+  },
+  {
+   "pair": "S1-S5",
+   "d3_candidate_lag_s": -0.793922312311682,
+   "d4_interp_lag_s": -0.7939223124302673,
+   "note": "D3 inconclusive; no accepted delay, speed or error is computed. D3 explanation: reflection reaches the nearer-reservoir sensor 0.20 s after arrival, before the 0.5 s closure ramp is complete"
+  }
+ ],
+ "limitations": [
+  "A valid correlation does not guarantee that the matched feature is the direct wave: reservoir reflections and other wave components may contaminate the result.",
+  "The 1000 m/s reference wave speed is a declared simulation parameter, not an independent experimental measurement.",
+  "The half-sample envelope is a deterministic timing-resolution sensitivity estimate, not a statistical confidence interval.",
+  "Overlapping sensor pairs share sensors and are nested; they are dependent observations and no independence is assumed.",
+  "D4 does not localise leaks, and the propagation delays computed here do not independently determine a leak position.",
+  "Consistency within a simulation does not establish real-world experimental validity.",
+  "D3 already applies the same three-point parabolic refinement to the same correlation curves, so the D3/D4 agreement check verifies hand-off and re-derivation of the interpolation; it is not an independent estimate of the delay.",
+  "D2 onset times and D3 onset differences come from the same threshold detector; their agreement is a consistency check, not independent evidence."
+ ],
+ "gnuplot": {
+  "available": false,
+  "version": null,
+  "status": "NOT EXECUTED: GNUplot with pngcairo+pdfcairo not available in this environment"
+ },
+ "figures": [],
+ "inputs_sha256": {
+  "d3_config": "00a84b4daa5df964611913d34cece00e9ce34ae44cad3fae9edb1d9cd75aa68c",
+  "d3_pairs": "efe96b5d0c8cfac5ab4d41ef23e6b862cb765c760221f04e04ac2c3f933b878a",
+  "d3_curves": "cda1169060f9fc51cad96d3576a8887716b83ab56ff53c46019362e99d694e2d",
+  "d3_sensor_quality": "bcd168209c18f96713afc9deb43d1ba1e637e79b96fcb53f6bc569ca0076f36d",
+  "d3_results": "acd9488a241d6f565b4d3d013de043f92ef6e38be555359cc778f75eb8b4fd64",
+  "d2_events": "780c03b080c43b561625148f4369f8c9b286e1cac48991de2f792791c0897751",
+  "d4_config": "cb7a8f641481a9534b297d489981d7795b3f2512eb641d0ab01786aed3fa6139"
+ }
+}

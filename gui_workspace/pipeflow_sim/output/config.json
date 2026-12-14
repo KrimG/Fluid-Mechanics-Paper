@@ -1,0 +1,59 @@
+{
+  "parameters": {
+    "L": 1000.0,
+    "D": 0.2,
+    "a": 1000.0,
+    "N": 200,
+    "rho": 998.2,
+    "mu": 0.001002,
+    "f": 0.02,
+    "leak_enabled": true,
+    "x_leak": 400.0,
+    "d_leak": 0.005,
+    "Cd_leak": 0.62,
+    "H_ext": 0.0,
+    "leak_inflow_allowed": false,
+    "V0": 0.3,
+    "H_end": 40.0,
+    "valve_closure_time": 0.5,
+    "valve_closure_start": 0.0,
+    "t_end": 15.0,
+    "sensors_x": [
+      100.0,
+      300.0,
+      500.0,
+      700.0,
+      900.0
+    ],
+    "vapour_pressure_Pa": 2339.0,
+    "atm_pressure_Pa": 101325.0,
+    "mach_flag": 0.01
+  },
+  "derived": {
+    "A": 0.031415926535897934,
+    "dx": 5.0,
+    "dt": 0.005,
+    "courant": 1.0,
+    "B": 3244.7490946359903,
+    "R": 25.820892875213495,
+    "K_L": 5.392263185193956e-05,
+    "j_leak": 80.0,
+    "x_leak_snapped": 400.0,
+    "leak_snap_error": 0.0,
+    "Q2": 0.00942477796076938,
+    "Re_steady": 59772.45508982035,
+    "H_vap": -10.108511324461501,
+    "H_leak_steady": 40.27522935779842,
+    "H_reservoir_steady": 40.4722820465841,
+    "Q_leak_steady": 0.00034220794809289843,
+    "Q1_steady": 0.009766985908862278,
+    "Cv0": 2.220660990245106e-06
+  },
+  "software": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2"
+  },
+  "note": "All hydraulic values are numerical test-case placeholders, not measured data."
+}

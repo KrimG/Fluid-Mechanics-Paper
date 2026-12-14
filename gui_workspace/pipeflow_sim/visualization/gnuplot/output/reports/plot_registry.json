@@ -1,0 +1,91 @@
+[
+  {
+    "id": "p1_pressure_position",
+    "title": "Pressure versus position",
+    "status": "PASS",
+    "source": "output/pressure_distribution.csv",
+    "outputs": [
+      "output/png/p1_pressure_position.png",
+      "output/pdf/p1_pressure_position.pdf"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "p2_pressure_time",
+    "title": "Pressure versus time (Phase 2 sensors)",
+    "status": "PASS",
+    "source": "output/sensor_measurements.csv",
+    "outputs": [
+      "output/png/p2_pressure_time.png",
+      "output/pdf/p2_pressure_time.pdf"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "p3_pressure_surface",
+    "title": "3D pressure distribution P(x,t)",
+    "status": "PASS",
+    "source": "output/pressure_distribution.csv",
+    "outputs": [
+      "output/png/p3_pressure_surface.png",
+      "output/pdf/p3_pressure_surface.pdf"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "p4_flow_time",
+    "title": "Flow rate versus time",
+    "status": "PASS",
+    "source": "output/leak_results.csv",
+    "outputs": [
+      "output/png/p4_flow_time.png",
+      "output/pdf/p4_flow_time.pdf"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "p5_sensor_comparison",
+    "title": "Five-sensor pressure comparison (Phase 3 measured_Pa)",
+    "status": "PASS",
+    "source": "output_sensors/sensor_diagnostics.csv",
+    "outputs": [
+      "output/png/p5a_sensor_overlay.png",
+      "output/pdf/p5a_sensor_overlay.pdf",
+      "output/png/p5b_sensor_stacked.png",
+      "output/pdf/p5b_sensor_stacked.pdf"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "n1_raw_vs_filtered",
+    "title": "Raw versus filtered pressure",
+    "status": "NOT AVAILABLE — NOT IMPLEMENTED",
+    "source": "-",
+    "outputs": [],
+    "reason": "No supporting Phase 4 dataset/algorithm; nothing generated."
+  },
+  {
+    "id": "n2_transient_detection",
+    "title": "Transient detection",
+    "status": "NOT AVAILABLE — NOT IMPLEMENTED",
+    "source": "-",
+    "outputs": [],
+    "reason": "No supporting Phase 4 dataset/algorithm; nothing generated."
+  },
+  {
+    "id": "n3_cross_correlation",
+    "title": "Cross-correlation",
+    "status": "NOT AVAILABLE — NOT IMPLEMENTED",
+    "source": "-",
+    "outputs": [],
+    "reason": "No supporting Phase 4 dataset/algorithm; nothing generated."
+  },
+  {
+    "id": "n4_time_delay_estimation",
+    "title": "Time-delay estimation",
+    "status": "NOT AVAILABLE — NOT IMPLEMENTED",
+    "source": "-",
+    "outputs": [],
+    "reason": "No supporting Phase 4 dataset/algorithm; nothing generated."
+  }
+]

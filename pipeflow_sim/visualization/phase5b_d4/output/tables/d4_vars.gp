@@ -1,0 +1,9 @@
+DT_MS = 5
+HALF_MS = 2.5
+REF_SPEED = 1000
+N_VALID = 6
+array NAMES[6] = ["S2-S3", "S2-S4", "S2-S5", "S3-S4", "S3-S5", "S4-S5"]
+PNG_W = 1600
+PNG_H = 1000
+PDF_W = 10
+PDF_H = 6.25

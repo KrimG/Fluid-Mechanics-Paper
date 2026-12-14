@@ -1,0 +1,21 @@
+{
+  "module": "D5",
+  "stage_completed": 0,
+  "stages_not_implemented": [
+    "1 blind detector",
+    "2 delay analysis",
+    "3 position consistency",
+    "4 detectability map"
+  ],
+  "evidence_type": "simulation only; no experimental data",
+  "gate_passed": false,
+  "phase3_sensor_datasheet_is_for_air": true,
+  "limitations": [
+    "oracle quantities use the no-leak twin and the true leak position; not available to a blind detector",
+    "noise-free: Stage 0 says nothing about detectability in noise (Stage 1 question)",
+    "closed-valve reflection overlaps the echo at S4 (0.6 s window) and S5 (0.2 s window)",
+    "leak response is nonlinear (orifice); linear theory is only approximate for a ~300 kPa step"
+  ],
+  "gnuplot": "no plots in Stage 0",
+  "validation_failed_checks": 0
+}

@@ -1,0 +1,30 @@
+{
+  "module": "D1",
+  "sources": {
+    "diagnostics_csv": "output_sensors/sensor_diagnostics.csv",
+    "sensor_run_config": "output_sensors/run_config.json",
+    "manifest": "SHA256SUMS.txt"
+  },
+  "filter": {
+    "type": "butterworth_lowpass",
+    "order": 4,
+    "cutoff_Hz": 20.0,
+    "default_mode": "zero_phase",
+    "zero_phase_padtype": "odd",
+    "causal_init": "steady_state_scaled_by_first_sample",
+    "note": "Parameters fixed by user approval; NOT tuned against true pressure."
+  },
+  "baseline_window_s": [0.0, 0.5],
+  "extended_baseline_window_s": [0.0, 1.0],
+  "edge_exclusion_s": 0.25,
+  "transient_window_s": [1.0, 16.0],
+  "peak_zoom_half_width_s": 0.4,
+  "delay_search_samples": 5,
+  "plots": {
+    "stacked_window_s": [0.0, 6.0],
+    "png_size": [1600, 1000],
+    "pdf_size_in": [10, 6.25]
+  },
+  "tolerances": {"readback_rel": 1e-9, "readback_abs": 1e-9},
+  "synthetic_validation_seed": 12345
+}

@@ -1,0 +1,20 @@
+{
+  "module": "D2",
+  "sources": {"d1_config": "config/d1_config.json"},
+  "signal_primary": "filtered_zero_phase_D1",
+  "baseline_window_s": [0.0, 0.5],
+  "threshold": {
+    "k_sigma": 5.0,
+    "sigma_method": "std",
+    "note": "Pre-declared default; not tuned on truth. Threshold = k * sigma of the baseline-subtracted measured signal in the baseline window."
+  },
+  "min_samples": 3,
+  "merge_gap_s": 0.05,
+  "amplitude_window_s": 0.5,
+  "match_tolerance_s": 0.1,
+  "prediction": {"t_closure_start_s": 1.0, "length_m": 1000.0, "wave_speed_mps": 1000.0,
+                 "formula": "t_pred = 1.0 + (L - x)/a", "early_guard_s": 0.05},
+  "sensitivity_k": [3.0, 4.0, 5.0, 6.0, 8.0, 10.0],
+  "plots": {"stacked_window_s": [0.0, 6.0], "zoom_before_s": 0.15, "zoom_after_s": 0.6},
+  "synthetic_validation_seed": 20260101
+}

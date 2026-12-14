@@ -1,0 +1,11 @@
+case,error_m_at_350,error_m_at_650,false_alarm_rate
+wave_speed_minus_1pct,5,5,0
+wave_speed_plus_1pct,-4,-1,0
+reference_V0_plus_1pct,564,181,1
+reference_closure_time_plus_10ms,8,-28,0
+test_friction_plus_10pct,-14,3,0
+sensor_gain_drift_0p3pct,-68,-39,0
+reference_V0_minus_1pct,-325,-625,0
+reference_closure_time_minus_10ms,625,325,1
+test_friction_minus_10pct,13,1,0.4
+sensor_gain_drift_minus_0p3pct,66,41,1

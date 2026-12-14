@@ -1,0 +1,34 @@
+{
+  "tolerances": {
+    "rel": 1e-9,
+    "abs_kPa": 1e-9,
+    "abs_Ls": 1e-9,
+    "abs_time_s": 1e-9,
+    "abs_position_m": 1e-9,
+    "grid_rel": 1e-9,
+    "note": "pass if |plotted-source| <= abs + rel*|source|. Absolute floors (1e-9 in the plotted unit, i.e. 1e-6 Pa or 1e-9 L/s) only matter for values near zero; they are ~12 orders below sensor noise (1000 Pa)."
+  },
+  "sources": {
+    "pressure_distribution": "output/pressure_distribution.csv",
+    "sensor_measurements": "output/sensor_measurements.csv",
+    "leak_results": "output/leak_results.csv",
+    "sensor_diagnostics": "output_sensors/sensor_diagnostics.csv",
+    "phase2_config": "output/config.json",
+    "phase3_config": "output_sensors/run_config.json",
+    "manifest": "SHA256SUMS.txt"
+  },
+  "terminals": {"png": {"size": [1600, 1000]}, "pdf": {"size_in": [10, 6.25]}},
+  "plots": {
+    "p1_pressure_position": {"snapshot_times_s": [0.0, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0]},
+    "p2_pressure_time": {"time_window_s": [0.0, 15.0]},
+    "p3_pressure_surface": {"pdf_stride_x": 2, "pdf_stride_t": 2, "view": [55, 35]},
+    "p4_flow_time": {"time_window_s": [0.0, 15.0]},
+    "p5_sensor_comparison": {"time_window_s": [0.0, 6.0]}
+  },
+  "registry_not_available": [
+    {"id": "n1_raw_vs_filtered", "title": "Raw versus filtered pressure"},
+    {"id": "n2_transient_detection", "title": "Transient detection"},
+    {"id": "n3_cross_correlation", "title": "Cross-correlation"},
+    {"id": "n4_time_delay_estimation", "title": "Time-delay estimation"}
+  ]
+}

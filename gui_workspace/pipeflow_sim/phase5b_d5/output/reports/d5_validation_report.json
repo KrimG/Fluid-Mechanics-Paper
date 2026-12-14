@@ -1,0 +1,38 @@
+{
+  "stage": 0,
+  "n_checks": 6,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "hydraulic_params_equal_phase3_run_config",
+      "ok": true,
+      "detail": "differing keys: []"
+    },
+    {
+      "check": "leak_run_equals_phase3_true_pressure",
+      "ok": true,
+      "detail": "max |diff| = 5.000e-05 Pa"
+    },
+    {
+      "check": "no_leak_run_has_zero_leak_flow",
+      "ok": true,
+      "detail": "Q_leak == 0 everywhere"
+    },
+    {
+      "check": "leak_run_has_outflow",
+      "ok": true,
+      "detail": "max Q_leak = 4.533e-04 m3/s"
+    },
+    {
+      "check": "no_nan_or_inf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "courant_equals_one",
+      "ok": true,
+      "detail": "1.0"
+    }
+  ],
+  "note": "Integrity checks only; the feasibility GATE verdict is in d5_stage0_gate.json and is independent of these."
+}

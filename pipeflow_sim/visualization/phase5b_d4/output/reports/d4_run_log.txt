@@ -1,0 +1,22 @@
+D4 run log (no timestamps: output is reproducible)
+python 3.12.3 | numpy 2.5.4 | pandas 3.0.6
+protected files hashed before run: 200
+manifests: D3 16 listed (problems 0); D1/D2 55; baseline 78
+inputs: 10 D3 pairs, 10 curves, 5 sensors, D2 onsets for ['S1', 'S2', 'S3', 'S4', 'S5']
+dt = 0.005 s (fs 200 Hz, from Phase 3 run_config); reference wave speed 1000 m/s (declared); direction -1
+gnuplot: NOT EXECUTED: GNUplot with pngcairo+pdfcairo not available in this environment
+[PASS] D3 source and output manifests verify (incl. no unlisted files): 16 listed, missing=0, mismatched=0, unlisted=0
+[PASS] D1/D2 manifests verify: 55 listed, problems=0
+[PASS] Phase 1-4 baseline manifest verifies: 78 listed, missing=0, mismatched=0
+[PASS] pair count and uniqueness: 10 rows, expected 10 for 5 sensors
+[PASS] D3/D4 delay agreement within tolerance: tolerance 0.001 s; max |D4 - D3| = 1.615e-10 s; disagreeing/uninterpretable: none
+[PASS] D3 inconclusive/rejected pairs preserved (no accepted delay, speed or error): violations: none
+[PASS] apparent speed equals D3 speed (delay conversion): max relative difference 4.56e-16 (tolerance 1e-09); failing: none
+[PASS] accepted lag sign agrees with declared propagation direction (lag = t_B - t_A): disagreeing pairs: none
+[PASS] D3 curve lag step equals Phase 3 sampling interval: dt = 0.005 s over 10 curves; mismatches: none
+[PASS] no NaN/inf in D4 pair rows: pairs with non-finite values: none
+[PASS] D2 onset differences reproduce D3's onset_difference_s (same detector; consistency of hand-off): max |D2 - D3 onset difference| = 2.78e-16 s; mismatches: none. This is NOT an independent check.
+[INFO] cross-correlation delay minus D2 onset difference (valid pairs): n=6; max |diff| = 3.012 ms; flag threshold 5 ms; pairs above threshold: none
+[INFO] reference delay inside half-sample sensitivity envelope (valid pairs): 6/6 inside; outside: none. Deterministic timing-resolution check, not a statistical test.
+[PASS] no file outside phase5b_d4 changed during the run: 200 files compared; changed: none
+overall: pass (12 pass, 0 fail, 2 info)

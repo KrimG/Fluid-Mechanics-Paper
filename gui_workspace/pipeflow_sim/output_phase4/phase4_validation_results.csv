@@ -1,0 +1,11 @@
+test,quantity,value,criterion,status
+U1,"bounded gain/offset solver vs scipy.lsq_linear, max rel. cost difference",2.3200542172284255e-10,< 1e-6,PASS
+U2,loader rejects a file carrying ground-truth columns,1.0,true,PASS
+B1,detection rate,1.0,>= 0.95,PASS
+B2,false-alarm rate (no leak),0.01,<= 0.05,PASS
+B3,median |error| [m],1.0,<= 10.0,PASS
+B4,95th percentile |error| [m],4.024999999999999,<= 25.0,PASS
+B5,coverage of 95 % set,0.8833333333333333,>= 0.9,FAIL
+B6,fraction of detected leak cases with status LOCALIZED,1.0,info,INFO
+D1,Phase 3 dataset: estimate - truth [m] (same grid),3.5,info,INFO
+D2,Phase 3 dataset: truth inside 95 % set,0.0,info,INFO

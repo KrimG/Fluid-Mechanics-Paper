@@ -1,0 +1,9 @@
+{
+  "note": "All hydraulic values are numerical test-case placeholders, NOT measured data. Mirrors HydraulicParameters defaults of the Python reference.",
+  "parameters": {
+    "L": 1000.0, "D": 0.2, "a": 1000.0, "N": 200, "rho": 998.2, "mu": 0.001002, "f": 0.02,
+    "leak_enabled": true, "x_leak": 400.0, "d_leak": 0.005, "Cd_leak": 0.62, "H_ext": 0.0, "leak_inflow_allowed": false,
+    "V0": 0.3, "H_end": 40.0, "valve_closure_time": 0.5, "valve_closure_start": 0.0, "t_end": 15.0,
+    "sensors_x": [100, 300, 500, 700, 900], "vapour_pressure_Pa": 2339.0, "atm_pressure_Pa": 101325.0, "mach_flag": 0.01
+  }
+}

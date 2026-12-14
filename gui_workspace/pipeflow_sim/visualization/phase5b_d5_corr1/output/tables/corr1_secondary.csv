@@ -1,0 +1,9 @@
+factor,value,median_abs_error_m,p90_abs_error_m,detection_rate
+d_leak_m,0.0025,32,115,0.875
+d_leak_m,0.004,10,30,0.9875
+d_leak_m,0.008,4,10,1
+noise_std_Pa,500,4,10.1,1
+noise_std_Pa,2000,15,40,0.95
+noise_std_Pa,5000,37,120.2,0.853125
+n_test_records,4,5,12,1
+n_test_records,16,3,9,1

@@ -1,0 +1,23 @@
+test,quantity,value,criterion,status
+S1,ideal sensor: max |measured - true| [Pa],6.402842700481415e-10,< 1e-6,PASS
+S2,12-bit: max quantization error [Pa] (half LSB = 122.100),121.66852683696197,<= LSB/2,PASS
+S2,16-bit: max quantization error [Pa] (half LSB = 7.630),7.6240854484494776,<= LSB/2,PASS
+S3,"noise mean [Pa], n=1e6",-0.11278554893201788,|mean| < 4 sigma/sqrt(n),PASS
+S3,noise std / configured,0.9997636609508506,within 1 %,PASS
+S3,lag-1 autocorrelation,-0.002192808045896824,|r| < 4/sqrt(n),PASS
+S4,ramp response: max relative error,2.1827872842550278e-16,< 1e-9,PASS
+S4,step response (rise time 1e-7 s): max relative error,2.034212229773402e-12,< 1e-9,PASS
+S5,fs=200 Hz tau=0 ms: onset shift [s],0.0,0 <= shift <= 1/fs,PASS
+S5,fs=100 Hz tau=0 ms: onset shift [s],0.0,0 <= shift <= 1/fs,INFO
+S5,fs=50 Hz tau=0 ms: onset shift [s],0.010000000000000009,0 <= shift <= 1/fs,INFO
+S5,fs=200 Hz tau=1 ms: onset shift [s],0.0,0 <= shift <= 1/fs,INFO
+S5,fs=200 Hz tau=16 ms: onset shift [s],0.014999999999999902,0 <= shift <= 1/fs,INFO
+S6,narrow range: wrong flags (453 samples truly out),0.0,= 0 and some out,PASS
+S6,output stays inside range,1.0,true,PASS
+S6,0-10 bar range: flagged samples,0.0,= 0,PASS
+S6,overload flag matches truth (test limit 4 bar),1.0,true,PASS
+S7,recovered sensitivity error,-0.006099999999999772,= -0.0061 (rel 1e-9),PASS
+S7,recovered offset incl. temperature [Pa],6700.000000000053,= 6700 (rel 1e-9),PASS
+S7,5000 random calibrations: worst |error| over range [Pa],14794.526981988844,<= 15000,PASS
+S8,error budget closes: max residual [Pa],5.820766091346741e-11,< 1e-6,PASS
+S9,same seed gives identical observable data,1.0,true,PASS

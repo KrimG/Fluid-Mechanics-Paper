@@ -1,0 +1,41 @@
+{
+  "module": "D5",
+  "stage": "Stage 0 - oracle feasibility gate ONLY (blind detector, delay fit and position stages are NOT implemented)",
+  "note": "Pre-registered before the formal Stage 0 run. Gate thresholds are the ones authorised by the project owner and must not be changed after results are seen.",
+  "sources": {
+    "phase3_run_config": "../../output_sensors/run_config.json",
+    "phase3_diagnostics": "../../output_sensors/sensor_diagnostics.csv",
+    "d1_d4_manifests": [
+      "../phase5b/SHA256SUMS_phase5b_source.txt", "../phase5b/SHA256SUMS_phase5b_outputs.txt",
+      "../phase5b_d3/SHA256SUMS_d3_source.txt", "../phase5b_d3/SHA256SUMS_d3_outputs.txt",
+      "../phase5b_d4/SHA256SUMS_d4_source.txt", "../phase5b_d4/SHA256SUMS_d4_outputs.txt"
+    ]
+  },
+  "simulation": {
+    "N_reaches": 200, "valve_closure_start_s": 1.0, "t_end_s": 16.0,
+    "sensors": {"S1": 100.0, "S2": 300.0, "S3": 500.0, "S4": 700.0, "S5": 900.0},
+    "echo_sensors": ["S3", "S4", "S5"],
+    "note": "Same hydraulic setup as run_sensors.py (verified against output_sensors/run_config.json at run time). The no-leak counterpart differs ONLY in leak_enabled=False."
+  },
+  "oracle_truth": {
+    "x_leak_m": 400.0,
+    "note": "ORACLE-ONLY. The blind detector (Stage 1, not yet written) must never read this section."
+  },
+  "oracle_definitions": {
+    "pre_event_window_s": [0.0, 0.9],
+    "echo_window": {"lead_s": 0.05, "max_length_s": 0.8,
+                    "rule": "start = expected echo onset - lead; end = min(onset + max_length, onset + valve-reflected-echo delay 2(L-x)/a, reservoir-reflection contamination t_vs+(L+x)/a). Geometry is used ONLY to choose the window (oracle side)."},
+    "delay_search": {"min_s": 0.0, "max_s": 1.5, "grid_step_s": 0.001,
+                     "note": "Search bracket is wide and does not depend on the expected delay."},
+    "direct_plateau_window_s_after_ramp_end": [0.0, 0.1],
+    "leak_plateau_window_s": [2.15, 2.35],
+    "estimator": "Least-squares fit of e(t) ~ -g * d(t - s) over the echo window; e = leak minus no-leak pressure, d = no-leak pressure (both pre-event-mean removed). Closed-form g, 1 ms grid + bounded refinement for s."
+  },
+  "gate": {
+    "amplitude_rel_tol": 0.20,
+    "delay_abs_tol_s": 0.005,
+    "must_pass_all_of": ["S3", "S4", "S5"],
+    "note": "Authorised thresholds from the project brief. A FAIL stops Option A and is reported as a negative result."
+  },
+  "plots": "none in Stage 0"
+}

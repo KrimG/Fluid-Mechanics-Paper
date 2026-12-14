@@ -1,0 +1,6 @@
+7075bf4e5a30c784108634496a9defca6c30ed05538876747c945ba05525b228  ./CHANGELOG.md
+227fa217689b94b0ed3b6cf8b1bb08705f73c8802f2bacb737face110f9819dc  ./README.md
+42a30b8fd576440eec6b1dc41d6fae55ca699feff32cbcaf51c8fdad50e617ca  ./config/diag1_config.json
+538ce939ea0d77b9fe131b15399aaa96142d72aaa36bafdea062e1abbd1c10ac  ./make_manifest_diag1.py
+1f7abbdedc532a00795a660edc1c4ff0d9be5db7bd6679f0897a246210b6798e  ./run_diag1.py
+d7b7312039669893e6e5e1e04f87b22e087c5d5cdd15a9a2c870ab532124f2b8  ./tests/test_diag1.py

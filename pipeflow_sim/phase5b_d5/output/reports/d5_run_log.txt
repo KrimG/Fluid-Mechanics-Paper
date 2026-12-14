@@ -1,0 +1,4 @@
+D5 Stage 0 | integrity checks failed: 0 | GATE: FAIL
+  S3: amp_rel_err=-0.1546 delay_err=-14.000 ms amp_pass=True delay_pass=False
+  S4: amp_rel_err=-0.1522 delay_err=-13.168 ms amp_pass=True delay_pass=False
+  S5: amp_rel_err=-0.0632 delay_err=-1.918 ms amp_pass=True delay_pass=True

@@ -1,0 +1,13 @@
+{
+  "H1_bias_vanishes_with_small_step": true,
+  "H2_bias_independent_of_leak_size": true,
+  "H3_orifice_law_explains_waveform": true,
+  "size_sweep_delay_spread_s": {
+    "S3": 0.0005067667123781205,
+    "S4": 0.00048536144457311803,
+    "S5": 9.080295103647273e-05
+  },
+  "worst_orifice_rel_rms": 0.003904801307578719,
+  "min_improvement_at_base": 5.331233149788051,
+  "hypothesis_supported": true
+}

@@ -1,0 +1,10 @@
+id,title,status,source,outputs
+p1_pressure_position,Pressure versus position,PASS,output/pressure_distribution.csv,output/png/p1_pressure_position.png;output/pdf/p1_pressure_position.pdf
+p2_pressure_time,Pressure versus time (Phase 2 sensors),PASS,output/sensor_measurements.csv,output/png/p2_pressure_time.png;output/pdf/p2_pressure_time.pdf
+p3_pressure_surface,"3D pressure distribution P(x,t)",PASS,output/pressure_distribution.csv,output/png/p3_pressure_surface.png;output/pdf/p3_pressure_surface.pdf
+p4_flow_time,Flow rate versus time,PASS,output/leak_results.csv,output/png/p4_flow_time.png;output/pdf/p4_flow_time.pdf
+p5_sensor_comparison,Five-sensor pressure comparison (Phase 3 measured_Pa),PASS,output_sensors/sensor_diagnostics.csv,output/png/p5a_sensor_overlay.png;output/pdf/p5a_sensor_overlay.pdf;output/png/p5b_sensor_stacked.png;output/pdf/p5b_sensor_stacked.pdf
+n1_raw_vs_filtered,Raw versus filtered pressure,NOT AVAILABLE — NOT IMPLEMENTED,-,
+n2_transient_detection,Transient detection,NOT AVAILABLE — NOT IMPLEMENTED,-,
+n3_cross_correlation,Cross-correlation,NOT AVAILABLE — NOT IMPLEMENTED,-,
+n4_time_delay_estimation,Time-delay estimation,NOT AVAILABLE — NOT IMPLEMENTED,-,

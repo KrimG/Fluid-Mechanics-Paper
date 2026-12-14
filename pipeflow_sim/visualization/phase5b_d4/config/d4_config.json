@@ -1,0 +1,29 @@
+{
+  "module": "D4",
+  "sources": {
+    "d3_config": "../phase5b_d3/config/d3_config.json",
+    "d3_pairs": "../phase5b_d3/output/reports/d3_pairs.csv",
+    "d3_curves": "../phase5b_d3/output/reports/d3_curves.csv",
+    "d3_sensor_quality": "../phase5b_d3/output/reports/d3_sensor_quality.csv",
+    "d3_results": "../phase5b_d3/output/reports/d3_results.json",
+    "d2_events": "../phase5b/output/reports/d2_events.csv",
+    "d3_manifests": ["../phase5b_d3/SHA256SUMS_d3_source.txt", "../phase5b_d3/SHA256SUMS_d3_outputs.txt"],
+    "d1d2_manifests": ["../phase5b/SHA256SUMS_phase5b_source.txt", "../phase5b/SHA256SUMS_phase5b_outputs.txt"]
+  },
+  "reference": {
+    "wave_speed_source": "d3_config.geometry.wave_speed_mps",
+    "propagation_direction": -1,
+    "note": "Declared scenario inputs, not estimated from the data: the wave is generated at the valve (x = L) and travels toward the reservoir (x = 0), i.e. toward decreasing x. The reference wave speed is a simulation parameter, not an independent measurement."
+  },
+  "tolerances": {
+    "d3_d4_agreement_s": 0.001,
+    "d2_comparison_s": 0.005,
+    "d2_d3_onset_match_s": 1e-9,
+    "speed_match_rel": 1e-9
+  },
+  "sensitivity": {
+    "fraction_of_sample": 0.5,
+    "label": "deterministic half-sample timing-resolution sensitivity envelope; NOT a statistical confidence interval"
+  },
+  "plots": {"png_size": [1600, 1000], "pdf_size_in": [10, 6.25]}
+}

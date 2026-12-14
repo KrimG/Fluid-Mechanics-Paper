@@ -1,0 +1,10 @@
+python 3.12.3 | numpy 2.5.4 | scipy 1.18.1 | pandas 3.0.6 | matplotlib 3.11.2 | Linux | gnuplot NOT installed (.gp scripts not executed)
+unit  phase5b             46 tests  OK
+unit  phase5b_d3          27 tests  OK
+unit  phase5b_d4          49 tests  OK
+unit  phase5b_d5          22 tests  OK
+unit  phase5b_d5_diag1     3 tests  OK
+unit  phase5b_d5_corr1    13 tests  OK
+driver main.py           exit 0
+driver run_sensors.py    exit 0
+driver run_phase4.py     exit 0

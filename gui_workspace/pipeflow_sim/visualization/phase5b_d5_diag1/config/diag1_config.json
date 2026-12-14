@@ -1,0 +1,17 @@
+{
+  "module": "D5 diag1 - is the Stage 0 delay bias caused by the nonlinear orifice reflection?",
+  "note": "Criteria written before the sweeps were run. Oracle study (no-leak twin and true leak position). Stage 0 is not modified.",
+  "x_leak_m": 400.0,
+  "t_end_s": 4.0,
+  "base": {"V0": 0.3, "d_leak": 0.005},
+  "step_sweep_V0": [0.3, 0.2, 0.1, 0.05, 0.02],
+  "size_sweep_d_leak": [0.0025, 0.005, 0.0075, 0.01],
+  "sensors": {"S3": 500.0, "S4": 700.0, "S5": 900.0},
+  "criteria": {
+    "H1_step": "|delay error| at S3 and S4 decreases monotonically with V0 and is <= 5 ms at the smallest V0",
+    "H2_size_max_spread_s": 0.002,
+    "H3_orifice_shape_max_rel_rms": 0.02,
+    "H3_min_improvement_over_scaled_copy": 5.0,
+    "small_step_delay_tol_s": 0.005
+  }
+}
