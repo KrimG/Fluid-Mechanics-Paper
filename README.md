@@ -1,71 +1,383 @@
-# PIPEFLOW SIM — Phase 2: MOC solver (no GUI, no GNUplot)
+<div align="center">
 
-All hydraulic values are **numerical test-case placeholders, not measured data**
-(L, D, a, N, f=0.02, V0, H_end, x_leak, Cd_leak=0.62, sensor positions, vapour pressure).
+# 🌊 PIPEFLOW SIM
+### Transient Pipeline Flow & Leak Detection Simulation
 
-## Layout
+**A multi-phase computational fluid mechanics project**  
+Modeling pressure transients, pipeline leakage, and leak localization using the Method of Characteristics (MOC).
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MATLAB](https://img.shields.io/badge/MATLAB-Integration-orange?style=for-the-badge&logo=mathworks&logoColor=white)
+![GUI](https://img.shields.io/badge/Interface-Tkinter-2C3E50?style=for-the-badge)
+![Status](https://img.shields.io/badge/Project-Academic%20Simulation-0A7B83?style=for-the-badge)
+
+[🚀 Quick Start](#-quick-start) · [🖥️ Desktop GUI](#️-desktop-gui) · [🐍 Python Solver](#-run-the-python-solver) · [🧰 MATLAB--simulink--simscape](#-matlab--simulink--simscape) · [📁 Project Structure](#-project-structure)
+
+</div>
+
+---
+
+## 📌 About the Project
+
+PIPEFLOW SIM is an academic simulation project for studying unsteady flow in a pressurized pipeline. It models transient changes in hydraulic head and flow rate, including pressure-wave behavior caused by valve operation and the effects of a pipeline leak.
+
+The core numerical solver uses the **Method of Characteristics (MOC)** to solve the one-dimensional transient-flow equations. Additional project phases provide leak-detection workflows, sensor simulations, result visualization, and integrations with MATLAB, Simulink, and Simscape.
+
+### What can it do?
+
+- Simulate transient pressure-head and flow-rate behavior in a pipeline.
+- Model a leak using an orifice-based discharge relationship.
+- Examine pressure-wave propagation and leak-reflection behavior.
+- Estimate leak location from pressure-wave arrival information.
+- Run numerical checks and save results as CSV and JSON files.
+- Explore workflows and results through a Tkinter desktop interface.
+- Access MATLAB, Simulink, and Simscape project components where the required software is installed.
+
+> [!IMPORTANT]
+> **Scientific scope:** the hydraulic parameters currently used by the core Python example are numerical test-case placeholders, not field measurements. Simulation and software-verification results must not be presented as experimental validation.
+
+---
+
+## 🚀 Quick Start
+
+### Option A — Windows (recommended)
+
+1. Download or clone this repository.
+2. Make sure **Python 3.10 or newer** is installed.
+3. Open the extracted project folder.
+4. Double-click **`Run_GUI.bat`**.
+5. On the first launch, the script creates a local `.venv` environment and installs the Python dependencies. An internet connection is required for this initial installation.
+6. The Tkinter application opens when setup is complete.
+
+```text
+Fluid-Mechanics-Paper/
+├── Run_GUI.bat
+├── Phase5_GUI/
+├── pipeflow_sim/
+└── ...
 ```
-pipeflow_sim/
-├── main.py                      driver: run scenario, write CSV/JSON, run tests, (optional) plots
-├── requirements.txt
-├── core/
-│   ├── hydraulic_parameters.py  inputs + derived quantities (A, dx, dt, B, R, K_L ...)
-│   ├── steady_state.py          per-reach steady state (valve-side; inlet-side root-solve cross-check)
-│   ├── boundary_conditions.py   reservoir, valve (stable quadratic root), valve opening law
-│   ├── leak_model.py            leak node (signed orifice, outflow-only option) + linear R_L/T_L theory
-│   ├── moc_solver.py            time marching; returns MOCResult (structured arrays)
-│   ├── validation.py            TEST 1-7
-│   └── output_io.py             CSV / JSON writers
-├── tools/make_plots.py          2D diagnostic plots from the CSVs only (solver never imports it)
-└── output/                      generated: 6 CSVs + config.json + grid_convergence_traces.csv + plots/
+
+Keep the command window open while using the application. It may display useful error messages if something goes wrong.
+
+### Option B — Run on macOS / Linux
+
+Open a terminal in the repository's root directory:
+
+```bash
+python3 -m venv .venv
 ```
 
-## Install / run
-```
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python main.py                 # full run + all tests, writes ./output   (~20 s)
-python main.py --no-plots      # skip matplotlib
-python main.py --skip-tests    # solver + CSV only
-```
-Exit code is 1 if any test is FAIL. Solver use from Python:
-```python
-from core.hydraulic_parameters import HydraulicParameters
-from core.moc_solver import run_moc
-res = run_moc(HydraulicParameters(valve_closure_time=1.0, Cd_leak=0.7))
-res.H, res.Qa, res.Qb, res.Q_leak, res.tau, res.P, res.V_dn   # see indexing below
+Activate the environment:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-## Indexing convention
-Nodes i = 0..N (x_i = i·dx; 0 = reservoir, N = valve, j = leak node). Time levels n = 0..n_steps (t_n = n·dt).
-`H[n,i]` head; `Qa[n,i]` flow in reach i-1 arriving at node i; `Qb[n,i]` flow in reach i leaving node i.
-`Qa == Qb` everywhere except the leak node, where `Qa[:,j] - Qb[:,j] = Q_leak`. Q > 0 towards the valve.
+Install the dependencies:
 
-## Algorithm (Phase 1 audit equations, unchanged)
-* Δx = L/N, Δt = Δx/a, Courant = 1 (enforced). B = a/(gA), R = fΔx/(2gDA²).
-* Interior: C_P = H_{i-1} + B·Qb_{i-1} − R·Qb_{i-1}|Qb_{i-1}|, C_M = H_{i+1} − B·Qa_{i+1} + R·Qa_{i+1}|Qa_{i+1}|; H = (C_P+C_M)/2, Q = (C_P−C_M)/(2B).
-* Reservoir: H = H_res, Q = (H − C_M)/B.
-* Valve: Q² = C_v H, C_v = C_v0·τ(t)², Q = 2C_vC_P/(B C_v + √((B C_v)² + 4C_vC_P)), H = C_P − BQ; C_P ≤ 0 ⇒ Q = 0 and flag.
-* Leak: S = C_P+C_M−2H_ext, β = B K_L, s = 2|S|/(β+√(β²+8|S|)), H = H_ext + sgn(S)s², Q_L = K_L sgn(S) s, Q_up = (C_P−H)/B, Q_dn = (H−C_M)/B. Outflow-only (default): S<0 ⇒ Q_L=0, H=(C_P+C_M)/2.
-* Steady state: per-reach friction drop, valve-side parametrization (given V0, H_end → H_leak, Q_L, Q1, H_res, C_v0).
-* Valve opening at time level n is τ(t_n), so an "instantaneous" closure takes effect at step n = 1 (t = Δt).
-* Per-step flags: valve C_P ≤ 0, leak inflow suppressed, H < H_vap, |V|/a > 1e-2, NaN/Inf.
+```bash
+python -m pip install -r pipeflow_sim/requirements.txt
+```
 
-## Not done / caveats
-* `Cd_leak = 0.62`, f, V0, H_end, vapour pressure are placeholders. No cavitation model (flagged only).
-* Friction is quasi-steady (first order), fixed f; no unsteady friction.
-* The wave-speed anchoring factor, D/e criterion and Antoine constants remain unverified (see audit).
-
-
-## Phase 8 — Unified desktop GUI
-
-The existing Tkinter application now provides a single entry point for the Python workflows and the
-GNUplot, MATLAB, Simulink, and Simscape 3D results:
+Launch the desktop application:
 
 ```bash
 python Phase5_GUI/app.py
 ```
 
-See `Phase5_GUI/PHASE8_INTEGRATION.md` for engine setup, page descriptions, test instructions, and
-scientific-integrity limitations. Saved result files can be browsed even when MATLAB or GNUplot is
-not installed; regenerating those outputs requires the corresponding external software.
+**Note:** Tkinter must be available in your Python installation. On some Linux distributions, it is provided by a separate system package.
+
+---
+
+## 🖥️ Desktop GUI
+
+The unified desktop application is the easiest way to explore the project's available workflows.
+
+### Launch
+
+From the repository root:
+
+```bash
+python Phase5_GUI/app.py
+```
+
+On Windows, you can instead use `Run_GUI.bat`.
+
+### Main sections
+
+| Section | Purpose |
+|---|---|
+| **Dashboard** | Project overview and workflow entry point. |
+| **Run** | Select and execute an available workflow, configure supported options, inspect logs, and cancel a run. |
+| **Charts** | Open and inspect CSV-based plots and results. |
+| **Sensors** | Access the sensor simulation workflow and its outputs. |
+| **Leak Results** | Browse leak-detection results. Phase 4 and D5 results are kept separate. |
+| **Files** | Browse generated CSV, PNG, JSON, text, and report files. |
+| **GNUplot** | Browse saved plots and regenerate supported plots when GNUplot is installed. |
+| **MATLAB** | Browse Phase 6 outputs and invoke the documented MATLAB batch workflow. |
+| **Simulink** | Access model-building/running and comparison actions. |
+| **Simscape 3D** | Browse Phase 7 figures and test records, and invoke its MATLAB test workflow. |
+| **Comparisons** | Browse available comparison tables from the project's different implementations. |
+
+### Important workspace behavior
+
+The GUI runs Python workflows in **`gui_workspace/`**, which is a working copy of `pipeflow_sim/`. This is intended to keep the original shipped project results unchanged.
+
+To reset the GUI workspace to the repository's shipped baseline:
+
+1. Close the GUI.
+2. Delete the `gui_workspace/` folder.
+3. Launch the GUI again.
+
+The application recreates the workspace when needed.
+
+For detailed integration notes and external-tool requirements, see [`Phase5_GUI/PHASE8_INTEGRATION.md`](Phase5_GUI/PHASE8_INTEGRATION.md).
+
+---
+
+## 🐍 Run the Python Solver
+
+The core MOC solver can also be run without opening the GUI.
+
+### 1. Open the solver directory
+
+```bash
+cd pipeflow_sim
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Run the simulation and validation checks
+
+```bash
+python main.py
+```
+
+This runs the default numerical case, writes result files to `pipeflow_sim/output/`, executes the available validation tests, and attempts to generate diagnostic plots.
+
+Useful alternatives:
+
+```bash
+# Run the solver and tests, but skip plotting
+python main.py --no-plots
+
+# Run the solver and write CSV/JSON output, but skip validation tests
+python main.py --skip-tests
+
+# Choose a different output directory
+python main.py --outdir my_results
+```
+
+The program exits with status code `1` if a validation test is marked `FAIL`.
+
+### What the solver calculates
+
+The solver stores time-dependent hydraulic quantities, including:
+
+- Hydraulic head, `H`
+- Flow entering and leaving each node, `Qa` and `Qb`
+- Leak discharge, `Q_leak`
+- Valve opening history, `tau`
+- Pressure and downstream velocity quantities exposed by the solver result
+
+The grid uses nodes from the reservoir (`i = 0`) to the valve (`i = N`). The leak is represented at its configured grid node.
+
+### Core numerical method
+
+The implementation uses a Courant number of 1:
+
+\[
+\Delta x = \frac{L}{N},
+\qquad
+\Delta t = \frac{\Delta x}{a}
+\]
+
+The MOC solver advances the transient solution using the positive- and negative-characteristic relations, together with reservoir, valve, and leak-node boundary conditions.
+
+For the detailed equations, indexing convention, assumptions, and model limitations, see [`pipeflow_sim/README.md`](pipeflow_sim/README.md).
+
+---
+
+## 🧰 MATLAB / Simulink / Simscape
+
+These components are separate project phases and require the corresponding MathWorks software.
+
+### Phase 6 — MATLAB & Simulink
+
+Open MATLAB and run:
+
+```matlab
+cd Phase6_MATLAB
+
+res = main();
+results = run_all_tests();
+
+build_pipeflow_simulink();
+T = compare_matlab_simulink();
+```
+
+The commands are intended to run the MATLAB solver and tests, build the Simulink model, and compare the MATLAB and Simulink implementations.
+
+**Read the Phase 6 status before interpreting results:** the repository documentation identifies the MATLAB implementation and Simulink builder as written but not yet executed in the original authoring environment. The acceptance gate therefore remains open until these commands are successfully run and their outputs are checked on a MATLAB installation.
+
+Detailed instructions: [`Phase6_MATLAB/README.md`](Phase6_MATLAB/README.md).
+
+### Phase 7 — Simscape
+
+The documented test entry point is:
+
+```matlab
+cd Phase7_Simscape/tests
+T = run_phase7_tests();
+```
+
+This workflow is intended to build the Simscape library, execute the scenarios and tests, and write outputs to `Phase7_Simscape/output/`.
+
+**Important:** the Phase 7 README labels the first delivery as untested. Treat its results as unverified until the test suite has actually been executed successfully in MATLAB with Simulink and Simscape installed.
+
+Detailed instructions: [`Phase7_Simscape/README.md`](Phase7_Simscape/README.md).
+
+### Optional external tools
+
+| Tool | Used for | Requirement |
+|---|---|---|
+| GNUplot | Regenerating supported plots | GNUplot 5.4+ available on `PATH` |
+| MATLAB | Phase 6 and Phase 7 workflows | MATLAB available on `PATH` for GUI batch actions |
+| Simulink | Model building and simulation | MATLAB with Simulink |
+| Simscape | Physical-network model | MATLAB with Simulink and Simscape |
+
+The GUI can browse already-saved results without MATLAB or GNUplot. Those external programs are needed when you want to regenerate or execute their corresponding workflows.
+
+---
+
+## 📁 Project Structure
+
+```text
+Fluid-Mechanics-Paper/
+│
+├── Run_GUI.bat                 # Windows setup and GUI launcher
+├── README.md                   # This guide
+│
+├── Phase5_GUI/                 # Tkinter desktop application
+│   ├── app.py
+│   ├── backend.py
+│   ├── theme.py
+│   └── PHASE8_INTEGRATION.md
+│
+├── pipeflow_sim/               # Python MOC solver and workflows
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── core/                   # Hydraulic model, MOC solver, validation, I/O
+│   ├── sensors/                # Sensor simulation components
+│   ├── visualization/          # Detection and visualization workflows
+│   ├── tools/                  # Plotting utilities
+│   └── output/                 # Generated solver results
+│
+├── Phase6_MATLAB/              # MATLAB and Simulink implementation
+│
+├── Phase7_Simscape/            # Simscape model and test workflows
+│
+└── gui_workspace/              # GUI working copy; recreated when needed
+```
+
+The repository also contains saved outputs, comparison data, and checksum files. The structure above highlights the main entry points rather than listing every file.
+
+---
+
+## 🧪 Testing & Verification
+
+### Python solver
+
+From `pipeflow_sim/`:
+
+```bash
+python main.py
+```
+
+The run includes the validation routines in `core/validation.py` unless `--skip-tests` is supplied.
+
+### GUI workflows
+
+From the repository root:
+
+```bash
+python Phase5_GUI/test_gui.py
+```
+
+This test runs the available GUI backend workflows and may take several minutes.
+
+### Phase 8 integration checks
+
+```bash
+python Phase5_GUI/test_phase8_integration.py
+```
+
+These checks cover integration paths, shipped result assets, and asynchronous external-process handling. They do **not** prove that MATLAB, Simulink, Simscape, or GNUplot has executed successfully on your computer.
+
+### Interpreting verification correctly
+
+- A passing numerical test demonstrates that a specified computational check met its criterion.
+- Agreement between two implementations of the same equations is software cross-checking, not experimental validation.
+- A saved plot or result file does not prove that the corresponding external software was executed during your current run.
+- The Simscape 3D visualization is a 1D hydraulic result displayed on pipe geometry; it is not spatially resolved 3D CFD.
+
+---
+
+## 🛠️ Troubleshooting
+
+| Problem | What to try |
+|---|---|
+| `No module named tkinter` | Install/reinstall Python with Tcl/Tk support enabled. |
+| Missing Python package | Activate the project's environment and run `python -m pip install -r pipeflow_sim/requirements.txt` from the repository root. |
+| `Run_GUI.bat` cannot create `.venv` | Check that Python is installed and available through the Windows Python launcher (`py`) or `python`. |
+| GUI does not open | Launch it from a terminal with `python Phase5_GUI/app.py` and read the error output. |
+| MATLAB action reports missing executable | Install MATLAB and make `matlab` available on your system `PATH`. |
+| GNUplot action reports missing executable | Install GNUplot 5.4+ and make `gnuplot` available on your system `PATH`. |
+| GUI results appear inconsistent with the shipped baseline | Close the GUI, delete `gui_workspace/`, and rerun the workflow from a clean workspace. |
+
+If an issue persists, include the full terminal error message and the command you used.
+
+---
+
+## ⚠️ Model Assumptions & Limitations
+
+The current core Python case is a numerical study, not a calibrated field installation.
+
+Documented limitations include:
+
+- Several hydraulic inputs (including friction factor, initial velocity, leak coefficient, and vapor-pressure reference) are placeholders.
+- The core solver uses quasi-steady friction with a fixed friction factor.
+- Cavitation is flagged through head checks; a full cavitation model is not implemented.
+- Some empirical correlations and parameter-selection criteria remain unverified.
+- Numerical verification does not replace comparison with laboratory or field measurements.
+
+These limitations should be retained when using the simulation results in reports, presentations, or academic conclusions.
+
+---
+
+## 📚 Documentation
+
+| Document | Description |
+|---|---|
+| [`pipeflow_sim/README.md`](pipeflow_sim/README.md) | MOC solver, equations, indexing, and numerical assumptions |
+| [`Phase5_GUI/README.md`](Phase5_GUI/README.md) | Tkinter GUI usage |
+| [`Phase5_GUI/PHASE8_INTEGRATION.md`](Phase5_GUI/PHASE8_INTEGRATION.md) | Unified GUI integration and external tools |
+| [`Phase6_MATLAB/README.md`](Phase6_MATLAB/README.md) | MATLAB and Simulink instructions and status |
+| [`Phase7_Simscape/README.md`](Phase7_Simscape/README.md) | Simscape installation and test instructions |
+
+---
+
+<div align="center">
+
+### Built for computational fluid mechanics
+
+*Transient flow · Pressure-wave analysis · Pipeline leak detection*
+
+</div>
